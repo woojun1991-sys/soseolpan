@@ -1,14 +1,14 @@
 {
-  "name": "소설판 · 웹소설 연재",
-  "short_name": "소설판",
-  "description": "『퇴사 후 무당들이 집착하는 사장님이 되었다』를 비롯한 웹소설을 연재하고 읽는 소설판.",
+  "name": "스텔피아 · 웹소설 연재",
+  "short_name": "스텔피아",
+  "description": "로판·로맨스·BL·현대오컬트·판타지 여성향 웹소설을 추천하고 읽는 스텔피아.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F6F7F9",
-  "theme_color": "#F6F7F9",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "icon.svg",
