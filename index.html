@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>소설판 · 웹소설 연재</title>
+<meta name="description" content="웹소설을 쓰고 읽는 소설판. 쥰 작가의 『퇴사 후 무당들이 집착하는 사장님이 되었다』를 비롯해 현대오컬트·현대판타지·무협·로판 작품을 회차 뷰어로 편하게 읽어 보세요.">
+<meta name="application-name" content="소설판">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소설판">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="소설판">
+<meta property="og:title" content="소설판 · 웹소설 연재">
+<meta property="og:description" content="『퇴사 후 무당들이 집착하는 사장님이 되었다』 1화·116화 수록. 현대오컬트·현대판타지·무협·로판 웹소설을 연재하고 읽는 소설판.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="소설판 · 웹소설 연재">
+<meta name="twitter:description" content="『퇴사 후 무당들이 집착하는 사장님이 되었다』 1화·116화 수록. 현대오컬트·현대판타지·무협·로판 웹소설을 연재하고 읽는 소설판.">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --red: #C8322B;
+  --amber: #9C5B00;
+  --green: #16774A;
+  --scrim: rgb(0 0 0 / .42);
+  --g-occult: #6B4EC9;
+  --g-fantasy: #2A6FC9;
+  --g-muhyup: #2E7D62;
+  --g-rofan: #C04A7C;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF7A70;
+    --amber: #F2B45A;
+    --green: #5FD69C;
+    --scrim: rgb(0 0 0 / .62);
+    --g-occult: #9C85F0;
+    --g-fantasy: #6FA8F0;
+    --g-muhyup: #5BBF9C;
+    --g-rofan: #F08BB4;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform .12s ease-out, background-color .16s ease-out, color .16s ease-out, opacity .16s ease-out;
+}
+button:active { transform: scale(.97); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.glyph { width: 20px; height: 20px; display: inline-block; flex: none; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sep { margin: 0 5px; opacity: .55; }
+.gdot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--quiet); }
+.gdot--occult { background: var(--g-occult); }
+.gdot--fantasy { background: var(--g-fantasy); }
+.gdot--muhyup { background: var(--g-muhyup); }
+.gdot--rofan { background: var(--g-rofan); }
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Masthead + tabs ---------- */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 2px 12px;
+}
+.brand { display: inline-flex; align-items: center; gap: 7px; }
+.brand-glyph { width: 24px; height: 24px; vertical-align: -3px; }
+.brand h1 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.brand-sub { font-size: 12.5px; color: var(--quiet); font-weight: 600; letter-spacing: -.01em; }
+
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 8px 16px 10px;
+  background: var(--ground);
+}
+.tabbar::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+.tab:active, .btn:active, .sec-btn:active, .vnav a:active { transform: scale(.97); }
+.tab .glyph { width: 15px; height: 15px; vertical-align: 0; }
+.tab-badge {
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab[aria-selected="true"] .tab-badge { background: var(--on-key); color: var(--key); }
+
+/* ---------- Search + chips ---------- */
+.toolbar { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.search { position: relative; display: flex; align-items: center; }
+.search > .glyph { position: absolute; left: 14px; color: var(--quiet); pointer-events: none; }
+.search input {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0 46px 0 42px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.search input::placeholder { color: var(--faint); }
+.search input:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.search-clear {
+  position: absolute;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--quiet);
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 2px 16px;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+/* ---------- Lists ---------- */
+.result-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 2px 8px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.work-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 880px) { .work-list { grid-template-columns: 1fr 1fr; } }
+.work-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 20px;
+  min-width: 0;
+  transition: transform .12s ease-out;
+}
+.work-card:active { transform: scale(.985); }
+.wi { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.wi-top { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--quiet); font-weight: 600; flex-wrap: wrap; line-height: 1.4; }
+.wi-title { margin-top: 4px; font-size: 16px; font-weight: 800; line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
+.wi-author { margin-top: 3px; font-size: 12.5px; color: var(--quiet); }
+.wi-intro {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--quiet);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wi-stats { margin-top: auto; padding-top: 9px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); font-weight: 600; }
+.stat { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.stat .glyph { width: 14px; height: 14px; vertical-align: 0; }
+.lib-line { margin-top: 7px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.lib-line .glyph { width: 14px; height: 14px; }
+.lib-line.is-quiet { color: var(--quiet); font-weight: 600; }
+
+/* ---------- Covers ---------- */
+.cover {
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+  padding: 7px 6px;
+  position: relative;
+}
+.cover--sm { width: 74px; height: 100px; }
+.cover--md { width: 56px; height: 76px; padding: 6px 5px; }
+.cover--sm, .cover--md { border-radius: 10px; }
+.cover--lg { width: 106px; height: 146px; padding: 11px 10px; }
+.cover--occult { background: linear-gradient(155deg, #1A1838 0%, #3B2A78 55%, #151226 100%); }
+.cover--fantasy { background: linear-gradient(155deg, #0D2742 0%, #1F6A9C 60%, #0B1D31 100%); }
+.cover--muhyup { background: linear-gradient(155deg, #152A26 0%, #2F6A5A 60%, #0F1F1C 100%); }
+.cover--rofan { background: linear-gradient(155deg, #3A1428 0%, #8F3A63 58%, #2B0E1E 100%); }
+.cover-initial { font-family: Hahmlet, serif; font-weight: 700; line-height: 1; opacity: .9; }
+.cover--sm .cover-initial { font-size: 26px; }
+.cover--md .cover-initial { font-size: 20px; }
+.cover--lg .cover-initial { font-size: 38px; }
+.cover-title {
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: .94;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.cover--md .cover-title { display: none; }
+.cover--lg .cover-title { font-size: 10px; -webkit-line-clamp: 3; }
+
+/* ---------- Ranking ---------- */
+.rank-list { display: flex; flex-direction: column; gap: 10px; }
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--card);
+  border-radius: 20px;
+  min-width: 0;
+  transition: transform .12s ease-out;
+}
+.rank-row:active { transform: scale(.985); }
+.rank-no {
+  flex: none;
+  width: 30px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--quiet);
+  line-height: 1;
+}
+.rank-row:nth-child(-n+3) .rank-no { color: var(--text); font-size: 26px; }
+.rank-row .wi-title { font-size: 15px; }
+.rank-row .wi-intro { display: none; }
+
+/* ---------- Empty ---------- */
+.empty {
+  padding: 34px 18px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--card);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn--key { background: var(--key); color: var(--on-key); }
+.btn .glyph { width: 18px; height: 18px; vertical-align: 0; }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--sm { min-height: 44px; font-size: 13.5px; padding: 0 14px; border-radius: 999px; }
+
+/* ---------- Subbar ---------- */
+.page--sub { padding-top: 0; }
+.subbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -16px;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px;
+  background: var(--ground);
+}
+.subbar-title { text-align: center; font-size: 15px; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  flex: none;
+  cursor: pointer;
+}
+.iconbtn:active { background: var(--fill); }
+
+/* ---------- Work detail ---------- */
+.hero {
+  position: relative;
+  border-radius: 20px;
+  padding: 18px;
+  overflow: hidden;
+  color: #FFFFFF;
+  background-color: #14181F;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-top: 4px;
+}
+/* Genre hero backdrops: self-contained CSS gradients + inline SVG pattern (no external files) */
+.hero[data-backdrop="d3"] {
+  background-color: #16122E;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20240'%20width='240'%20height='240'%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='.24'%3E%20%3Ccircle%20cx='168'%20cy='76'%20r='50'%20stroke-width='1.4'/%3E%20%3Ccircle%20cx='168'%20cy='76'%20r='70'%20stroke-width='1'%20stroke-dasharray='2%208'/%3E%20%3Ccircle%20cx='168'%20cy='76'%20r='32'%20stroke-width='1'/%3E%20%3Cpath%20d='M168%2044a32%2032%200%201%200%2022%2055%2027%2027%200%201%201-22-55z'%20fill='%23ffffff'%20fill-opacity='.10'%20stroke='none'/%3E%20%3Ccircle%20cx='52'%20cy='56'%20r='1.8'%20fill='%23ffffff'%20fill-opacity='.45'%20stroke='none'/%3E%20%3Ccircle%20cx='110'%20cy='28'%20r='1.4'%20fill='%23ffffff'%20fill-opacity='.4'%20stroke='none'/%3E%20%3Ccircle%20cx='222'%20cy='160'%20r='1.6'%20fill='%23ffffff'%20fill-opacity='.4'%20stroke='none'/%3E%20%3C/svg%3E"),
+    radial-gradient(120% 100% at 100% 0%, rgb(156 133 240 / .55) 0%, rgb(156 133 240 / 0) 58%),
+    radial-gradient(90% 85% at 0% 100%, rgb(88 62 190 / .55) 0%, rgb(88 62 190 / 0) 64%),
+    linear-gradient(142deg, #181433 0%, #36227A 46%, #1B1638 100%);
+  background-size: 236px 236px, cover, cover, cover;
+  background-position: right -26px top -30px, center, center, center;
+  background-repeat: no-repeat;
+}
+.hero[data-backdrop="d2"] {
+  background-color: #0B1F33;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20240'%20width='240'%20height='240'%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='.24'%3E%20%3Ccircle%20cx='188'%20cy='58'%20r='26'%20stroke-width='1.5'/%3E%20%3Ccircle%20cx='188'%20cy='58'%20r='44'%20stroke-width='1'%20stroke-dasharray='5%209'/%3E%20%3Ccircle%20cx='188'%20cy='58'%20r='62'%20stroke-width='1'%20stroke-opacity='.5'/%3E%20%3Cpath%20d='M0%20150L150%200M40%20190L190%2040'%20stroke-width='1'%20stroke-opacity='.45'/%3E%20%3Cpath%20d='M92%20168l4%209%209%204-9%204-4%209-4-9-9-4%209-4z'%20stroke-width='1.2'/%3E%20%3Ccircle%20cx='92'%20cy='36'%20r='1.8'%20fill='%23ffffff'%20fill-opacity='.4'%20stroke='none'/%3E%20%3Ccircle%20cx='30'%20cy='112'%20r='1.4'%20fill='%23ffffff'%20fill-opacity='.35'%20stroke='none'/%3E%20%3C/svg%3E"),
+    radial-gradient(120% 100% at 100% 0%, rgb(111 168 240 / .50) 0%, rgb(111 168 240 / 0) 58%),
+    radial-gradient(90% 85% at 0% 100%, rgb(31 106 156 / .60) 0%, rgb(31 106 156 / 0) 64%),
+    linear-gradient(142deg, #0A1A2B 0%, #1B5E8C 48%, #0C2033 100%);
+  background-size: 236px 236px, cover, cover, cover;
+  background-position: right -30px top -26px, center, center, center;
+  background-repeat: no-repeat;
+}
+.hero[data-backdrop="a2"] {
+  background-color: #0E211D;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20240'%20width='240'%20height='240'%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='.24'%3E%20%3Ccircle%20cx='176'%20cy='44'%20r='20'%20fill='%23ffffff'%20fill-opacity='.14'%20stroke='none'/%3E%20%3Cpath%20d='M0%20214l48-66%2034%2042%2042-62%2052%2064%2030-30%2034%2036v42H0z'%20fill='%23ffffff'%20fill-opacity='.07'%20stroke='none'/%3E%20%3Cpath%20d='M0%20228l58-44%2044%2030%2048-40%2058%2042%2032-18v42H0z'%20fill='%23ffffff'%20fill-opacity='.11'%20stroke='none'/%3E%20%3Cpath%20d='M120%2036c20%2010%2020%2032%200%2042M132%2028c26%2014%2026%2046%200%2058'%20stroke-width='1.2'/%3E%20%3Ccircle%20cx='74'%20cy='48'%20r='1.6'%20fill='%23ffffff'%20fill-opacity='.4'%20stroke='none'/%3E%20%3C/svg%3E"),
+    radial-gradient(120% 100% at 100% 0%, rgb(91 191 156 / .42) 0%, rgb(91 191 156 / 0) 58%),
+    radial-gradient(90% 85% at 0% 100%, rgb(47 106 90 / .60) 0%, rgb(47 106 90 / 0) 64%),
+    linear-gradient(142deg, #0C1B18 0%, #2A5E4F 48%, #0F221E 100%);
+  background-size: 236px 236px, cover, cover, cover;
+  background-position: right -40px bottom -16px, center, center, center;
+  background-repeat: no-repeat;
+}
+.hero[data-backdrop="a8"] {
+  background-color: #2A0F1E;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20240'%20width='240'%20height='240'%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='.26'%3E%20%3Cpath%20d='M180%2024l44%2044-44%2044-44-44z'%20stroke-width='1.4'/%3E%20%3Cpath%20d='M180%2044l24%2024-24%2024-24-24z'%20fill='%23ffffff'%20fill-opacity='.10'%20stroke='none'/%3E%20%3Cpath%20d='M122%20100c30%206%2044%2024%2044%2052M238%20100c-30%206-44%2024-44%2052'%20stroke-width='1.1'/%3E%20%3Cpath%20d='M64%20168l3%207%207%203-7%203-3%207-3-7-7-3%207-3z'%20stroke-width='1.1'/%3E%20%3Ccircle%20cx='62'%20cy='42'%20r='2'%20fill='%23ffffff'%20fill-opacity='.45'%20stroke='none'/%3E%20%3Ccircle%20cx='100'%20cy='82'%20r='1.5'%20fill='%23ffffff'%20fill-opacity='.35'%20stroke='none'/%3E%20%3Ccircle%20cx='36'%20cy='94'%20r='1.5'%20fill='%23ffffff'%20fill-opacity='.35'%20stroke='none'/%3E%20%3C/svg%3E"),
+    radial-gradient(120% 100% at 100% 0%, rgb(240 139 180 / .48) 0%, rgb(240 139 180 / 0) 58%),
+    radial-gradient(90% 85% at 0% 100%, rgb(143 58 99 / .60) 0%, rgb(143 58 99 / 0) 64%),
+    linear-gradient(142deg, #240C19 0%, #7B2C55 48%, #2B0F1F 100%);
+  background-size: 236px 236px, cover, cover, cover;
+  background-position: right -24px top -28px, center, center, center;
+  background-repeat: no-repeat;
+}
+.hero-top { display: flex; gap: 16px; align-items: flex-start; }
+.hero-info { min-width: 0; flex: 1; padding-top: 2px; }
+.hero-meta { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: rgb(255 255 255 / .74); flex-wrap: wrap; }
+.hero-meta .sep { margin: 0 1px; }
+.hero h1 { margin-top: 7px; font-size: 22px; font-weight: 800; line-height: 1.28; letter-spacing: -.02em; text-wrap: balance; }
+.hero-author { margin-top: 7px; font-size: 13.5px; font-weight: 600; color: rgb(255 255 255 / .74); }
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.hs { min-width: 0; }
+.hs-label { display: block; font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .74); }
+.hs-val { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.hs-val .unit { font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .74); margin-left: 2px; letter-spacing: 0; }
+.hero-intro { margin-top: 14px; font-size: 14px; line-height: 1.7; color: rgb(255 255 255 / .9); }
+
+.actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
+.actions .btn { min-height: 50px; }
+.btn-fav { min-width: 106px; padding: 0 14px; background: var(--card); }
+.btn-fav[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 24px 2px 10px; }
+.sec-title { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.sec-title .n { margin-left: 7px; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+.sec-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.sec-btn .glyph { width: 16px; height: 16px; vertical-align: 0; }
+.chap-card { background: var(--card); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.chap-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 16px;
+  min-height: 64px;
+  color: inherit;
+  transition: background-color .16s ease-out;
+  cursor: pointer;
+}
+.chap-row:active { background: var(--fill); }
+.chap-no { flex: none; width: 44px; font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.chap-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.chap-title { font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chap-sub { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chap-flag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  background: var(--fill);
+  border-radius: 999px;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.chap-flag .glyph { width: 12px; height: 12px; vertical-align: 0; }
+.chap-chev { color: var(--faint); flex: none; width: 18px; height: 18px; }
+
+/* ---------- Forms (writer studio) ---------- */
+.form-head { margin: 6px 2px 14px; }
+.form-head h1 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.28; text-wrap: balance; }
+.form-head p { margin-top: 6px; font-size: 13.5px; color: var(--quiet); line-height: 1.55; }
+.form-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field-label { font-size: 13px; font-weight: 700; }
+.field-label .opt { margin-left: 5px; font-size: 12px; font-weight: 500; color: var(--quiet); }
+.input, .textarea, .select {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 14px;
+  min-height: 48px;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.input::placeholder, .textarea::placeholder { color: var(--faint); }
+.input:focus, .textarea:focus, .select:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+.textarea { resize: vertical; line-height: 1.65; min-height: 132px; }
+.textarea--body { min-height: 320px; line-height: 1.8; }
+.select-wrap { position: relative; display: flex; align-items: center; }
+.select-wrap .glyph { position: absolute; right: 13px; color: var(--quiet); pointer-events: none; }
+.select { padding-right: 42px; cursor: pointer; }
+.row-2 { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 10px; }
+.counter { display: flex; justify-content: flex-end; gap: 10px; font-size: 12.5px; color: var(--quiet); font-weight: 600; flex-wrap: wrap; }
+.form-error { font-size: 13px; font-weight: 600; color: var(--red); }
+.form-actions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px; margin-top: 2px; }
+
+/* ---------- Viewer ---------- */
+.viewer {
+  --v-bg: var(--ground);
+  --v-text: var(--text);
+  --v-quiet: var(--quiet);
+  --v-fill: var(--fill);
+  --v-key: var(--key);
+  --v-onkey: var(--on-key);
+  --vfs: 18px;
+  --vlh: 1.85;
+  --vfont: Pretendard, "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  background: var(--v-bg);
+  color: var(--v-text);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.viewer[data-bg="paper"] { --v-bg: #F4ECD8; --v-text: #2B2620; --v-quiet: #6B6152; --v-fill: rgb(43 38 32 / .07); --v-key: #2B2620; --v-onkey: #F4ECD8; }
+.viewer[data-bg="dark"] { --v-bg: #101114; --v-text: #E4E5E9; --v-quiet: #9AA0AB; --v-fill: rgb(255 255 255 / .08); --v-key: #E4E5E9; --v-onkey: #101114; }
+.viewer[data-size="sm"] { --vfs: 16px; }
+.viewer[data-size="md"] { --vfs: 18px; }
+.viewer[data-size="lg"] { --vfs: 21px; }
+.viewer[data-size="xl"] { --vfs: 24px; }
+.viewer[data-line="narrow"] { --vlh: 1.6; }
+.viewer[data-line="normal"] { --vlh: 1.85; }
+.viewer[data-line="wide"] { --vlh: 2.15; }
+.viewer[data-font="gothic"] { --vfont: Pretendard, "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif; }
+.viewer[data-font="serif"] { --vfont: Hahmlet, "Nanum Myeongjo", "Apple SD Myungjo Neo", serif; }
+
+.vprog { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--v-text); opacity: .5; z-index: 40; pointer-events: none; transition: width .1s linear; }
+.vtop {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 30;
+  background: var(--v-bg);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 4px;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+}
+.vtop .iconbtn { color: var(--v-text); }
+.vtop-title { text-align: center; font-size: 14px; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--v-text); }
+.aa-btn {
+  height: 44px;
+  min-width: 48px;
+  border-radius: 999px;
+  background: var(--v-fill);
+  color: var(--v-text);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vmain {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(76px + env(safe-area-inset-top, 0px)) 20px calc(104px + env(safe-area-inset-bottom, 0px));
+}
+.vhead { margin-bottom: 26px; padding-top: 12px; }
+.vchap-no { font-size: 13px; font-weight: 700; color: var(--v-quiet); }
+.vchap-title { margin-top: 6px; font-family: var(--vfont); font-size: 25px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.vchap-meta { margin-top: 10px; font-size: 12.5px; color: var(--v-quiet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 500; }
+.vtext { font-family: var(--vfont); font-size: var(--vfs); line-height: var(--vlh); letter-spacing: -.003em; }
+.vtext p { margin: 0 0 .85em; white-space: pre-wrap; overflow-wrap: break-word; word-break: keep-all; }
+.vtext p.vsep { margin: 1.5em 0; text-align: center; letter-spacing: .45em; color: var(--v-quiet); font-size: .82em; }
+.vreact { margin-top: 36px; display: flex; justify-content: center; }
+.likebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--v-fill);
+  color: var(--v-text);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.likebtn .glyph { width: 18px; height: 18px; vertical-align: 0; }
+.likebtn .cnt { font-weight: 600; opacity: .72; }
+.likebtn[aria-pressed="true"] { background: var(--v-key); color: var(--v-onkey); }
+
+.comments { margin-top: 34px; }
+.cmt-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.cmt-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.cmt-count { font-size: 13px; font-weight: 600; color: var(--v-quiet); }
+.cmt-form { display: flex; align-items: flex-end; gap: 8px; }
+.cmt-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  background: var(--v-fill);
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--v-text);
+  resize: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.cmt-input::placeholder { color: var(--v-quiet); opacity: .8; }
+.cmt-input:focus { outline: 2px solid var(--v-key); outline-offset: -2px; }
+.cmt-submit {
+  flex: none;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--v-key);
+  color: var(--v-onkey);
+  font-size: 14px;
+  font-weight: 700;
+}
+.cmt-error { margin-top: 8px; }
+.cmt-list { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+.cmt { padding: 12px 0; display: flex; flex-direction: column; gap: 4px; }
+.cmt-top { display: flex; align-items: center; gap: 6px; font-size: 12.5px; min-height: 20px; }
+.cmt-author { font-weight: 700; color: var(--v-text); }
+.cmt-time { color: var(--v-quiet); }
+.cmt-del {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  margin-top: -12px;
+  margin-bottom: -12px;
+  margin-right: -10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--v-quiet);
+  flex: none;
+}
+.cmt-del .glyph { width: 16px; height: 16px; }
+.cmt-text { font-size: 14.5px; line-height: 1.6; color: var(--v-text); white-space: pre-wrap; overflow-wrap: break-word; word-break: keep-all; }
+.cmt-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cmt-confirm p { font-size: 13.5px; color: var(--v-quiet); font-weight: 600; flex: 1; min-width: 120px; }
+.small-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--v-fill);
+  color: var(--v-text);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+.small-btn--danger { background: #C8322B; color: #FFFFFF; }
+.cmt-empty { padding: 14px 0 4px; font-size: 13.5px; color: var(--v-quiet); }
+
+.vnav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  background: var(--v-bg);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.vnav a, .vnav .vnav-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--v-fill);
+  color: var(--v-text);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  min-width: 0;
+}
+.vnav .glyph { width: 18px; height: 18px; vertical-align: 0; }
+.vnav .vnav-off { opacity: .35; }
+
+/* ---------- Sheet (Aa panel) ---------- */
+.sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity .18s ease-out;
+}
+.sheet-wrap.open { opacity: 1; }
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 20px 20px 0 0;
+  padding: 12px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(16px);
+  transition: transform .18s ease-out;
+}
+.sheet-wrap.open .sheet { transform: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.sheet-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.sheet-head .iconbtn { color: var(--text); }
+.set-group { padding: 11px 0 3px; }
+.set-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-bottom: 8px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; background: var(--fill); padding: 4px; border-radius: 14px; }
+.seg button {
+  min-height: 44px;
+  border-radius: 10px;
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.seg button[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.seg .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(127 127 127 / .45); }
+.sw--base { background: #F6F7F9; }
+.sw--paper { background: #F4ECD8; }
+.sw--dark { background: #101114; }
+.seg .seg-main { font-size: 13.5px; line-height: 1.1; }
+.seg .seg-main--serif { font-family: Hahmlet, serif; font-size: 14.5px; }
+.seg .seg-sub { font-size: 10.5px; font-weight: 600; opacity: .7; }
+.seg button[aria-pressed="true"] .seg-sub { opacity: .82; }
+@media (min-width: 640px) {
+  .sheet-wrap { align-items: center; }
+  .sheet { border-radius: 20px; padding-bottom: 18px; margin-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 8px 28px rgb(0 0 0 / .2); }
+}
+
+/* ---------- Stage-1 local-only notice ---------- */
+.notice {
+  max-width: 720px;
+  margin: -4px 2px 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.cmt-note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--v-quiet);
+}
+.btn-fav[aria-pressed="true"] .glyph,
+.likebtn[aria-pressed="true"] .glyph { fill: currentColor; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 8px);
+  z-index: 80;
+  background: #111214;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / .18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease-out, transform .18s ease-out;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.is-viewer .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+body.sheet-open { overflow: hidden; }
+@media (prefers-color-scheme: dark) {
+  .toast { background: #F4F5F7; color: #111214; }
+}
+</style>
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="glyph-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="glyph-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="glyph-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="glyph-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="glyph-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  <symbol id="glyph-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+</svg>
+<div id="view"></div>
+<div id="sheet-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = {"works":[{"id":"w-sajang","title":"퇴사 후 무당들이 집착하는 사장님이 되었다","author":"쥰","genre":"현대오컬트","status":"연재중","intro":"장난감 회사에서 쫓겨나듯 퇴사한 최강준. 아버지의 장례식장에서 낯선 남자가 건넨 임대차계약서에는 보증금 0원, 월세 0원, 10년짜리 건물 하나가 적혀 있었다. 을지로3가 낡은 3층 건물에서 물려받은 것은 종교용품점과, 귀신과 신이 보이는 눈. 부적과 무구를 팔며 신출내기 사장으로 나선 그에게, 어느 날부터 무당들이 하나둘 집착하기 시작한다.","baseFavs":1284,"baseViews":48210,"createdAt":"2026-08-24","chapters":[{"no":1,"title":"임대차계약서?","date":"2026-08-24","likes":96,"body":"누가 내게 꿈이 뭐냐고 물으신다면.\n나는 그저 돈을 개같이 많이 벌어서, 주가 되고 싶다.\n하느님보다 위에 있다는 건물주가.\n근데, 세상은 참 녹록지가 않단 말이지.\n“대표가 회삿돈 다 빼돌릴 때까지, 감사팀은 뭐 했냐!”\n“책임자는 당장 나와서 사과해라!”\n회사 앞에는 머리에 붉은 띠를 두른 사람들이 모여 회사 안을 향해 고함을 지르고 있다.\n멍하니 회사 입구를 보고 있던 내게 옆 부서 선배가 다가왔다.\n“강준아, 너 여기 오기 전에 스타 무당한테 신점 봤다고 했지 않았냐?”\n“네, 봤죠.”\n여동생이 혼자 가기 무섭다고 하도 졸라서 같이 가줬었다.\n“복채 얼마나 줬냐.”\n나는 손가락 세 개를 폈다.\n“30만 원?!”\n고개를 끄덕이자, 선배가 탕비실에서 마지막으로 타 온 커피를 홀짝이며 웃었다.\n“복채 날렸네. 여튼 이래서 무당 놈들 말 믿으면 안 된다니까.”\n옳으신 말씀.\n그때, 무당이 뭐랬더라?\n주식 상장도 하고, 임원까지 갈 수 있는 회사랬나.\n나는 작게 한숨을 쉬었다.\n그래도 뭐, 동생 점은 맞췄으니 가짜라고 할 수는 없다.\n내 점만 틀린 거지.\n‘이래서 장군 신을 모시는 무당한테는 신점 보면 안 된다니까.’\n선배는 마시던 커피를 입에 털어 넣고, 종이컵을 구겼다.\n“그나저나 너는 아까워서 어떡하냐. 우리 회사 네가 기획한 키링 덕에 여기까지 올라왔는데.”\n나도 그 키링 덕에 미래의 내 건물로 조금 다가가나 싶었다.\n우리 회사는 작은 장난감 회사다.\n아니, ‘였다’지. 이 거지 같은 회사.\n잘나가는 캐릭터들 굿즈를 만들어서 팔던 회사였다.\n뽀로X나 핑크X 같은 거.\n나도 이것저것 기획하긴 했는데, 설마 인형 키링 하나가 그렇게 대박을 칠 줄은 몰랐다.\n처음 기획안을 올렸을 때만 해도 반응은 시큰둥했다.\n“요즘 누가 인형을 가방에 달고 다니냐.”\n하지만 내 생각은 달랐다.\n인형을 사는 사람과 가방에 달고 다니는 사람은 꼭 같을 필요가 없으니까.\n결국 크기를 줄이고, 가방에 달기 편하도록 고리를 바꿨다.\n그리고 얼마 후.\n그 키링이 대박이 났다.\n인기 걸그룹 멤버 한 명이 가방에 내가 기획한 키링을 달고 다닌 게 시작이었다.\n그날부터 매출이 미친 듯이 뛰었다.\n이게 아이돌 특수라는 건가 싶었다.\n덕분에 주식 상장을 하니 마니 하더니만.\n역시 돈 좀 벌었다고 차부터 바꾸는 놈 밑에 있으면 안 된다니까.\n“에효, 난 간다. 또 기회가 되면 보자.”\n자신의 목에 걸린 사원증을 바닥에 툭 던져버리고 선배는 지하철역이 있는 곳으로 걸어갔다.\n“아!”\n바닥에 놓아둔 가방을 들려고 할 때, 선배가 뒤돌아서 내게 말했다.\n“강준아, 이 세상에 신은 없다더라. 있어도 방관자들뿐이라고.”\n그렇게 마지막 말을 남기고 터벅터벅 걸어가는 선배 뒷모습을 잠시 멍하니 쳐다봤다.\n‘집에 가서 이력서나 다시 준비해야지.’\n목에 걸린 사원증을 빼려던 순간.\n바지 주머니에 있던 스마트폰에서 진동이 울렸다.\n여동생의 전화였다.\n“여보세요? 어, 지아야.”\n“···오, 오빠.”\n“야, 너 목소리가 왜 그래?”\n평소에는 쾌활하던 녀석의 목소리가 떨렸다.\n“아, 아빠가···.”\n“······.”\n툭.\n여동생의 마지막 말에 스마트폰이 손에서 떨어졌다.\n방금 선배가 세상에 신은 없거나, 있어도 방관자들뿐이라고 했던가.\n반은 맞고 반은 틀렸다.\n나는 스마트폰을 주워 들고 다급히 지하철역으로 뛰어갔다.\n***\n“관자재보살 행심반야바라-”\n상복으로 바꿔 입은 나는 조문객들을 응대했다.\n한참 동안 영정 앞에서 경을 읊으시던 스님들이 두 손을 모아 합장했다.\n“극락왕생하시길 발원하겠습니다.”\n나는 허리를 숙여 인사했다.\n“감사합니다.”\n스님들을 배웅하자 이번에는 수녀님들이 영정 앞으로 다가왔다.\n성호를 긋고 짧은 기도를 마친 수녀님이 내 쪽으로 돌아섰다.\n“주님께서 최 선생님께 영원한 안식을 주시길 기도드리겠습니다.”\n“···감사합니다.”\n이후에도 한참 동안 조문객을 맞고 나서야 겨우 화장실에 갈 수 있었다.\n“무슨 종교인들이 이렇게 많이 오냐.”\n화장실에서 손을 씻고 다시 돌아가려는 찰나.\n옆 빈소에서 아저씨들의 고함이 복도에 울려 퍼졌다.\n“쓰리고!!”\n나는 손목에 있는 시계를 쳐다봤다.\n새벽 4시 20분.\n‘아니, 아무리 상갓집에서 넋을 기린다지만 시간이···.’\n접객실을 힐끔 쳐다보자, 이미 술에 만취한 아저씨 몇 명이 화투를 치고 있었다.\n‘남의 빈소인데 뭐라 할 수도 없고 신경 끄자.’\n다시 고개를 돌려 발걸음을 옮기려던 순간.\n분향실에 하반신이 희미한 할아버지가 서 있었다.\n‘···영혼인가.’\n밤새 울다 잠든 상주들 곁에서, 할아버지는 시끄러운 화투판을 잡아먹을 듯 노려보고 있었다.\n저러다 사람 몇 명 더 죽겠는데.\n“하아, 아버지가 오지랖 부리지 말라 했는데.”\n나는 상주 완장이 걸린 겉옷을 벗으며 옆 접객실로 향했다.\n“아저씨, 재밌어 보이는데 저도 한 판만 낍시다.”\n“오, 젊은 양반이 판돈은 있고?”\n나는 지갑에서 5만 원짜리 3장을 꺼내 들었다.\n“있죠. 근데 판돈 좀 올립시다. 이거 어느 세월에 끝나.”\n내가 5만 원짜리를 꺼내 내려놓자, 아저씨들의 눈빛이 달라졌다.\n“어우, 이거면 뭐.”\n손이 분주하게 움직이며 다시 새로운 판이 갖춰졌다.\n“그럼 뭐, 패는 누가 잡나?”\n대머리 아저씨가 물었다.\n“하시던 분이 하시죠. 제가 낀 거니까요.”\n패를 잡은 대머리 아저씨가 요상한 눈빛을 옆 아저씨에게 보냈다.\n호구 하나 잡았다는 건가.\n패를 돌리는 아저씨의 손을 유심히 쳐다봤다.\n하아.\n밑장 빼기는 소리가 다르다던데.\n이건 뭐 소리가 아니라 대놓고 밑장을 빼시네.\n옆 테이블에 올려진 맥주병으로 손등을 내려찍으며 동작 그만을 외치고 싶었지만, 냅뒀다.\n‘이쪽도 지원군이 있어서 말이죠.’\n나는 아저씨들 뒤에 선 할아버지를 빤히 쳐다봤다.\n눈이 마주친 할아버지의 눈동자가 커졌다.\n소리를 내지 않고 입 모양으로 도와달라고 외치자, 할아버지가 눈치챈 듯 고개를 끄덕였다.\n나는 아저씨들 뒤로 선 할아버지를 보며 씩 웃었다.\n“자, 그럼 시작해 볼까요?”\n그리고 잠시 후.\n“자, 광에 고도리, 멍텅구리까지···.”\n나는 바닥에 깔린 패를 손가락으로 하나씩 짚었다.\n아저씨들의 얼굴이 새하얗게 질렸다.\n“더 읊을까요? 아니면 얼른 가족이 기다리시는 집으로 돌아가시겠어요?”\n아저씨들이 자신의 겉옷을 챙기며 슬금슬금 일어났다.\n나도 벗어 놓은 재킷을 챙기며 자리에서 일어났다.\n삼선 슬리퍼를 신고 뒤를 돌아보자, 할아버지가 한쪽 눈을 찡긋 감으셨다.\n나는 피식 웃으며 아버지의 빈소로 돌아왔다.\n언제부터 저것들이 보였는지는 이제 기억도 나지 않는다.\n그저 철이 들 무렵, 나는 저것들이 사람이 아니라는 것만 눈치챘다.\n“하아, 근데 왜 아버지는 안 나타나세요?”\n영정사진으로 시선을 돌렸다.\n사진 속 아버지는 장난스럽게 엄지를 치켜든 채 환하게 웃고 있다.\n밤새 울어서인지, 이제는 눈물도 나오지 않았다.\n‘어머니도 돌아가신 날에는 나와 동생을 두고 가서 미안하다며 안아주셨는데.’\n혹시나 하는 마음에 빈소 안을 한 번 둘러봤지만, 역시나 아버지는 보이지 않았다.\n그때, 빈소 문 앞에 검은 양복을 입은 남자가 혼자 덩그러니 서 있었다.\n와씨, 놀래라.\n저승사자인 줄 알았네.\n온통 검은 옷을 입고 있는 남자가 분향실로 들어왔다.\n왼쪽 옷깃에 달린 작은 금빛 배지가 조명에 반짝였다.\n‘···누구시지.’\n남자는 부의함에 봉투를 넣고 향을 피웠다.\n영정을 향해 두 번 절한 그와 맞절을 나눴다.\n“뭐라 위로의 말씀을 드려야 할지 모르겠습니다.”\n남자는 안주머니에서 작은 명함 한 장을 내게 건넸다.\n태백 물산.\n인사팀 과장 한도윤.\nTel. 010-4511-OOOO‘태백 물산?’\n아무리 기억을 더듬어 봐도 아버지에게서 들어본\n적 없는 회사였다.\n“잠시 밖에서 이야기를 나눌 수 있을까요?”\n“지금요?”\n접객실 쪽으로 고개를 돌리자, 얼굴만 빼꼼 내민 여동생이 괜찮다는 듯 고개를 끄덕였다.\n“···네, 가시죠.”\n장례식장 밖 흡연장에 도착하자, 남자는 서류 가방에서 누런 봉투 하나를 꺼내 주었다.\n“받으시죠.”\n봉투를 받아 안에 든 서류 뭉치를 꺼냈다.\n맨 위에 적힌 글자가 눈에 들어왔다.\n‘임대차계약서?’\n계약서에는 아버지가 태백 물산으로부터 건물 하나를 창고 용도로 임대한 것으로 되어 있었다.\n아버지가?\n고등학교 선생님이 창고는 왜?\n다시 임대차계약서를 차근차근 읽어 내려갔다.\n소재지는 을지로3가.\n임대할 부분은 건물 전체.\n보증금 0원.\n월 임대료 0원.\n“···공짜?”\n건물 하나를 통째로 빌렸는데 보증금도, 월세도 없다.\n그것부터 이상했지만.\n진짜 이상한 건 따로 있었다.\n[임대차 기간 : 10년.]\n보통 1, 2년씩 계약하지 않나?\n처음부터 10년이라니.\n계약일을 확인했다.\n8년 전.\n내가 스물한 살 때.\n어머니가 돌아가신 해였다.\n“···이게 도대체.”\n“역시, 아버님께서 가족분들에게도 말씀하지 않으셨나 보군요.”\n남자가 내가 들고 있는 계약서 맨 아래를 손가락으로 가리켰다.\n“특약 사항을 보시죠.”\n나는 아래에 적힌 세 줄을 몇 번이고 곱씹어 읽었다.\n“그러니까, 아버지가 건물 안에 남긴 물건들은 전부 저한테 상속되고.”\n손가락을 한 줄 내렸다.\n“제가 이 계약을 이어받으면 남은 2년간 보증금이랑 월세 없이 건물을 쓸 수 있고.”\n마지막 줄에서 손가락이 멈췄다.\n“대신 계약을 포기하면, 아버지가 지난 8년간 면제받은 임대료를 전부 정산해야 한다?”\n나는 천천히 고개를 들었다.\n“이게 맞습니까?”\n“정확합니다.”\n“그럼 아버지가 사용한 기간의 임대료가 얼마인데요?”\n남자는 대답 대신 스마트폰을 꺼냈다.\n몇 번 화면을 터치하던 그가 스마트폰을 내 쪽으로 돌렸다.\n“······.”\n화면에 찍힌 숫자를 다시 확인했다.\n일, 십, 백, 천, 만, 십만, 백만, 천만···.\n“억?”\n“저희로서는 강준 씨가 맡아주시면 정말 좋을 것···.”\n“어디에 하면 됩니까?”\n“네?”\n“사인이요.”\n나는 남자가 가리킨 손가락 끝에 사인을 했다.\n“됐죠?”\n남자는 멍하니 내가 내민 계약서를 쳐다봤다.\n찜찜했다. 너무 찜찜했다.\n왠지 사기당하는 기분이었지만.\n저 스마트폰에 있는 숫자가 내겐 더 무서웠다.\n그래도 따져보면 손해 볼 건 없었다.\n보증금도, 월세도 없는 건물을 2년이나 사용할 수 있다니.\n물론 창고라는데.\n안 쓰면 그만인 거니까.\n남자는 서류를 가방에 집어넣고 새로운 하얀 봉투를 하나 꺼내 내게 건넸다.\n“이건 운영하실 때 필요한 것과 그에 관한 서류입니다.”\n내가 하얀 봉투 안을 확인하려 하자, 남자가 고개를 숙였다.\n“출근은 편하신 날부터 하시면 됩니다. 그리고 정부를 대표해, 진심으로 명복을 빕니다.”\n출근? 정부?\n“···저.”\n내가 물어볼 새도 없이 남자는 뒤돌아 주차장으로 향했다.\n나는 멀어지는 그의 뒷모습을 멍하니 지켜봤다.\n“아니, 대체 뭘 하고 다니신 겁니까. 아버지···.”\n***\n[이번 역은 사당, 사당역입니다.]\n장례를 마친 나는 여동생 몰래 임대차계약서에 적힌 주소로 향하고 있었다.\n가뜩이나 아버지 장례를 치르느라 정신없는 녀석에게 이런 이야기까지 꺼내고 싶지는 않았다.\n일단 내가 먼저 확인해보고.\n정말 문제가 있다면 그때 말해도 늦지 않으니까.\n“하아.”\n짧게 한숨을 내쉬며 스마트폰을 바라봤다.\n“음악이나 들을까.”\n이어폰을 귀에 꽂고 너튜브를 켜자, 짧은 영상 하나가 자동으로 재생됐다.\n“이번 달 띠별 금전운은!”\n알록달록한 천으로 꾸며진 작은 법당.\n그 한가운데 오색 한복을 입은 금발 머리의 여자가 작은 깃발 다섯 개를 손에 들고 있었다.\n나는 자연스레 여자의 새끼손가락을 먼저 바라봤다.\n저 상태로 금전운을 봐준다고?\n이 무당···.\n금전운보다는 기도터부터 찾는 게 좋을 것 같은데.\n궁금해져 프로필을 눌렀다.\n구독자 10만.\n그런데 조회수는.\n73회.\n41회.\n96회.\n100회를 넘긴 영상조차 거의 없었다.\n짧은 영상만 모아놓은 곳으로 들어갔다.\n여기도 상황은 비슷했다.\n가장 최근에 올라온 영상을 눌렀다.\n하얀 벽을 등진 여자 무당이 검은 정장을 입은 채 고개를 숙이고 있었다.\n화장조차 하지 않은 얼굴.\n“정말 죄송합니다. 제가···.”\n연신 사과하는 모습을 보며 눈썹을 살짝 찌푸렸다.\n‘뒷광고라도 받았다가 들켰나?’\n댓글창을 눌렀다.\n-복숭아꽃피는날 : 요즘 진짜 하나도 안 맞음-내통장어디감 : 취업된다면서요 ㅠㅠ-점집만열두곳 : 이제 신점 아닌 듯-구독만3년째 : 예전엔 잘 맞았는데···그 밑으로는 차마 입에 담지 못할 욕들이 줄줄이 달려 있었다.\n‘나락 갔구나.’\n그래도 구독자 10만 명이면 한때는 꽤 잘나갔다는 건데.\n어쩌다 저 지경까지 떨어진 거지?\n이어폰을 뺀 순간 귓가에 안내 방송이 들렸다.\n[이번 역은 을지로3가, 을지로3가역입니다-]\n“···벌써?”\n황급히 자리에서 일어나 출입문 앞으로 향했다.\n‘땅만 보고 걷자.’\n이렇게 사람이 많은 곳에서는 꼭 보고 싶지 않은 것들까지 눈에 들어왔다.\n나는 시선을 바닥에 고정한 채 인파에 섞여 지상으로 올라왔다.\n지도 앱을 따라 십 분 정도 걸었을까.\n빌딩이 빼곡하게 들어선 골목 사이로 낡은 3층짜리 건물 하나가 나타났다.\n[강준 종교용품점.]\n“······.”\n아버지.\n설마 제 이름 따서 지으신 겁니까?\n그리고 그 아래.\n입구에서 연신 유리문을 두드리고 있는 금발 머리의 여자가 보였다.\n“어? 아까 너튜브에서 봤던 무당인데?”\n여자의 옆에는 분홍색 비단옷을 입은 선녀 하나가 부채를 살랑거리며 무서운 눈으로 여자를 노려보고 있었다.\n“······.”\n나는 보인다.\n귀신도, 저승사자도.\n무당이나 도사, 스님, 사제들이 모시는 신도.\n그리고 신과 인간을 이어주는 하얀 실.\n신빨줄까지."},{"no":116,"title":"금륜사의 밤","date":"2026-12-28","likes":214,"body":"“안전할 겁니다.”\n같은 날 밤, 속리산 금륜사.\n산문을 지나 계단을 오르자, 작은 법당과 종무소가 보였다.\n몇 시간 전, 종교용품점 사장님에게 그렇게 말했다.\n‘특현청 분들이 주무시는 동안, 잠깐 경계만 서면 되니까.’\n그런데 산은 생각보다 어두웠고, 추웠다.\n발밑에서 눈이 뽀드득 울었다.\n청년은 무구 가방을 고쳐 맸다.\n경내에는 불이 꺼져 있었다.\n종무소 창문으로만 희미한 불빛이 새어 나왔다.\n조금 전, 산문 앞에서 그를 맞은 특현청 요원의 눈 밑이 퀭하게 가라앉아 있었다.\n“지난번 습격 이후로 쭉이지요. 다들 제대로 누워 본 게 언제인지 모르겠습니다.”\n“며칠째 교대 근무입니다. 두 시간만 눈을 붙이고 나오겠습니다.”\n“걱정 마십시오. 경계는 제가 서겠습니다.”\n“무슨 일이 있으면 바로 깨워 주십시오.”\n문이 닫히고, 마당은 다시 어둠에 잠겼다.\n청년은 돌계단에 걸터앉았다.\n‘두 시간만 버티면, 의뢰비가 들어온다.’\n‘들어오면 검값부터 갚고, 남는 건 집에 보내야지.’\n솔직히 무서웠다.\n금륜사는 얼마 전에도 습격을 받은 곳이었다.\n그래도 가방 안의 검을 생각하면 마음이 조금 놓였다.\n그는 가방에서 검을 꺼냈다.\n사인검이었다.\n칼집에서 한 뼘쯤 뽑아 보니, 은빛 검날에 별 일곱 개가 새겨져 있었다.\n북두칠성.\n‘이게··· 진짜 장군검?’\n장군검. 장군신의 검을 통틀어 부르는 이름.\n그가 가져 본 검은 사장님이 처음 준 벽조목 목검 한 자루뿐이었다.\n칼날 곳곳에 금이 간, 그래도 버릴 수 없는 무구.\n“근데 이건, 백오십만 원짜리지.”\n값을 중얼거리자 이상하게 마음이 가라앉았다.\n‘제발, 아무 일도 없기를.’\n그때였다.\n산길 쪽에서 서걱, 하고 무언가 밟히는 소리가 났다.\n청년이 고개를 돌렸다.\n마당 너머 어둠 속에서 사내 셋이 걸어 나왔다.\n손에는 붉은 부적이 들려 있었다.\n“특현청이 지키고 있다더니, 경계는 고작 한 명이냐?”\n청년이 천천히 자리에서 일어섰다.\n“여기는 특현청에서 관리하는 사찰입니다. 물러나 주십시오.”\n“어린 녀석, 입은 살아 있네.”\n사내 하나가 부적을 허공에 뿌렸다.\n부적들이 땅에 닿기도 전에 검게 타올랐다.\n그리고 검은 연기가 뭉쳐지며 사람의 형체가 되었다.\n“···귀신.”\n목이 반쯤 꺾인 남자.\n물에 젖은 듯 축축한 여자.\n얼굴이 반쪽 나간 노인.\n귀신 셋이었다.\n‘셋이나···.’\n청년의 손끝이 저릿했다.\n‘사장님이 주신 검이라고, 귀신을 다 이길 수 있는 건 아닐 텐데.’\n다리를 돌려 도망치고 싶었다.\n도망칠 수 없었다.\n등 뒤에는 잠든 특현청 사람들이 있었다.\n“가서 저 녀석을 물어 와라.”\n귀신들이 일제히 달려들었다.\n청년이 검을 뽑았다.\n챙그랑-!\n가장 앞의 귀신이 검날에 손을 뻗는 순간이었다.\n스르르륵.\n귀신의 몸이 검은 연기로 풀리더니, 검 안으로 빨려 들어갔다.\n“···뭐?”\n청년도, 사내들도 멈칫했다.\n두 번째 귀신이 비명을 지르며 달려들었다.\n「크아아악-!」\n청년이 반사적으로 검을 휘둘렀다.\n스륵.\n이번에도 귀신은 닿기도 전에 검에 빨려 사라졌다.\n마지막 귀신이 망설이는 사이.\n청년이 먼저 내려쳤다.\n스르르륵.\n검날 위로 검은 기운이 번지더니, 이내 스며들었다.\n검자루가 미지근해졌다.\n쥐고 있던 검자루가 아까보다 조금 무거워진 것 같았다.\n“···진짜로 먹네.”\n청년은 제 손을 내려다봤다.\n‘백오십만 원···. 그 값이 아깝지 않은 물건이었어.’\n“뭐, 뭐야!”\n“귀신이··· 검에 빨려 들어갔다고?”\n“그게 장군검이란 말이냐?”\n“이런 검은 들어 본 적도 없다!”\n사내들이 서로 얼굴을 봤다.\n청년이 검끝을 그들에게 향했다.\n“보셨으면 아시겠죠. 여기서 물러나시는 게 좋겠습니다.”\n“······.”\n사내 하나가 뒤로 한 걸음 물러섰다.\n“이건··· 우리 손으로는 안 되겠는걸.”\n그때였다.\n산길 위에서, 낮고 서늘한 목소리가 내려왔다.\n“···뭐 하는 거지.”\n사내들이 그 목소리에 두 손을 내렸다.\n“사, 사장님.”\n그들의 목소리가 떨렸다.\n청년의 손에 쥔 사인검이 잔잔히 떨렸다.\n검은 기운이 가까워지자, 검이 먼저 반응한 것이었다.\n어둠 속에서 한 사람이 걸어 내려왔다.\n수척한 얼굴. 입가에는 말라붙은 핏자국.\n그의 두 눈이 핏빛으로 빛났다.\n그가 내려오는 동안, 산새 소리도 바람 소리도 멎었다.\n‘···뭐지, 저 눈은.’\n어둠에 드리운 그의 그림자도 사람의 것이 아니었다.\n청년은 숨을 쉬는 것조차 잊었다.\n스륵, 스륵.\n쇠사슬이 끌리는 소리가 났다.\n“빠져.”\n사내들이 황급히 산길로 사라졌다.\n석진우가 청년을 봤다.\n그의 시선은 사람이 아니라, 청년의 손에 꽂혀 있었다.\n“그게 장군검이냐.”\n“···누구십니까.”\n“그 검, 여기 두고 가라.”\n‘···말이 통할 상대가 아니구나.’\n청년이 검을 더 단단히 쥐었다.\n“거절하겠습니다.”\n“···그래.”\n석진우가 한 걸음을 내디뎠다.\n그런데 그 한 걸음에, 이미 청년의 코앞이었다.\n“!”\n쇠사슬이 허공을 갈랐다.\n청년은 본능적으로 검을 올렸다.\n카아앙-!\n쇠사슬이 검날을 감아 비틀었다.\n드드득.\n그 순간, 사슬의 검은 기운이 검 안으로 빨려 들어갔다.\n스르르륵.\n석진우의 눈이 가늘어졌다.\n“···귀기를 먹는군.”\n“이 정도는 저도···!”\n석진우가 검날을 내려다봤다.\n“특현청에 보급되는 검이라더군.”\n“···!”\n“성가신 검이다.”\n석진우가 다시 손을 들자, 사방의 공기가 무거워졌다.\n석진우의 어깨 뒤로 거대한 팔이 솟아올랐다.\n쇠사슬이 그 팔을 칭칭 감고 있었다.\n「크아아아악-!」\n귀신의 비명이 겨울 산을 갈랐다.\n‘저게··· 저 사람 몸에 들어 있다고?’\n청년의 등줄기가 서늘해졌다.\n쇠사슬이 사방에서 쏟아졌다.\n카앙-! 카앙-!\n받아 낼 때마다 사슬의 음기가 검에 빨려 들어갔다.\n하지만.\n‘···밀린다.’\n빨아들이는 속도보다, 쏟아지는 속도가 빨랐다.\n검은 계속 배가 고팠지만, 쏟아지는 사슬은 끝이 없었다.\n한 가닥이 검을 비껴 팔을 때렸다.\n옷자락이 찢어지며 피가 튀었다.\n“크윽.”\n거대한 손 하나가 위에서 내려왔다.\n청년이 검으로 받아 냈다.\n쾅-!\n무릎이 돌계단에 꺾였다.\n드드득.\n검날에 가느다란 금이 번졌다.\n“···어?”\n또 한 번.\n쾅-!\n금이 더 길게 벌어졌다.\n‘검값도 못 냈는데, 금까지 가면···.’\n‘아직··· 제대로 써 보지도 못했는데.’\n석진우가 천천히 다가왔다.\n“그 검은, 아직 덜 만들어졌군.”\n“······.”\n“그걸로는 나를 못 막는다.”\n쇠사슬에서 검은 기운이 더 짙게 피어올랐다.\n쇠사슬이 다시 들렸다.\n청년은 이를 악물고 금 간 검을 올렸다.\n‘검값도 못 갚았는데, 여기서 죽으면···.’\n‘사장님한테 못된 놈 되는 건데.’\n“아직··· 검값도 못 갚았습니다.”\n석진우의 눈이 조금 흔들렸다.\n“···그것도 못 갚고 죽겠군.”\n쇠사슬이 내려왔다.\n그때였다.\n쾅-!\n종무소 문이 밖으로 튕겨 나갔다.\n“거기 서요!”\n특현청 현장 1팀. 백승헌이 검을 들고 뛰어나왔다.\n요원들은 겉옷을 대충 걸친 차림이었다.\n“어이쿠, 이게 웬일입니까, 석진우 씨!”\n뒤이어 요원 셋이 무구를 들고 마당을 에워쌌다.\n석진우가 고개를 돌렸다.\n“···특현청.”\n“그 검, 우리가 쓰는 산신일월이잖아요!”\n백승헌이 청년의 손에 쥔 사인검을 보고 눈을 키웠다.\n“아니, 그보다···.”\n석진우가 그들을 한 번 훑어봤다.\n“···시간이 없군.”\n“네?”\n그런데 발길이 달랐다.\n석진우는 특현청 요원들이 아니라, 법당 쪽으로 몸을 돌렸다.\n“법당이요! 저쪽이요!”\n백승헌의 외침이 채 끝나기도 전이었다.\n석진우가 다시 걸음을 옮겼을 때, 이미 법당 문 앞이었다.\n쇠사슬이 문짝을 갈기갈기 찢었다.\n쾅-!\n문이 떨어져 나가며 법당 안이 드러났다.\n그 안, 금빛 기운이 희미하게 흐르는 불상이 있었다.\n금강수보살상이었다.\n“안 돼요!”\n청년이 비틀거리며 검을 들고 달려갔다.\n석진우의 쇠사슬이 불상을 향해 내리쳤다.\n쩌어억-!\n불상의 어깨께에 굵은 금이 번졌다.\n불상에서 흐르던 금빛 기운이 크게 흔들렸다.\n석진우가 불상을 올려다봤다.\n“···셋째군.”\n“이봐요, 석진우 씨!”\n또 한 번, 쇠사슬이 불상을 향해 들렸다.\n그 순간이었다.\n카아앙-!\n청년이 뛰어들어 쇠사슬을 받아 냈다.\n드드득.\n금 간 사인검이 더 크게 벌어졌다.\n“비켜라.”\n“안 됩니다···!”\n석진우가 손목을 비틀었다.\n쇠사슬이 검을 튕겨 냈다.\n청년의 몸이 벽으로 날아가 처박혔다.\n“커헉.”\n검만은 놓치지 않았다.\n“현장 1팀! 포위해요!”\n백승헌이 앞장서서 달려들었다.\n요원들의 무구가 사방에서 석진우를 향했다.\n석진우는 그 사이를 비집고 불상 곁으로 들어갔다.\n쇠사슬이 한 번 더 불상을 훑고 지나갔다.\n쩌억.\n불상의 손목께에 가느다란 금이 이어졌다.\n석진우가 불상의 얼굴을 잠깐 올려다봤다.\n“······.”\n석진우가 특현청 요원들을 돌아봤다.\n“오늘은 여기까지다.”\n“세워요! 쫓아가요!”\n요원들이 달려들었지만.\n석진우의 걸음은 그들보다 빨랐다.\n그의 모습이 어둠 속으로 잠기더니, 이내 보이지 않았다.\n마당에는 겨울 바람만 남았다.\n백승헌이 청년에게 달려왔다.\n“괜찮으십니까!”\n“···살아는 있네요.”\n“이마가 다 찢어졌잖아요. 잠깐 가만히 계세요.”\n백승헌이 품에서 붕대를 꺼내 이마에 감아 줬다.\n요원 하나가 법당 안으로 뛰어 들어가 불상을 살폈다.\n“금이 두 군데 갔습니다!”\n청년은 금 간 검을 내려다봤다.\n검날 한가운데로 굵은 금이 이어져 있었다.\n‘···이거, 사장님한테 뭐라고 하지.’\n“그 검.”\n백승헌의 시선이 검날에 멈췄다.\n“우리 산신일월 사인검 아니에요?”\n“아, 네. 사장님이 주셔서요.”\n“시제품··· 맞죠?”\n“그렇다고 들었습니다.”\n“그걸로 석진우를 버텼다고요?”\n“버텼다기보다는···. 먹어서요.”\n“먹어서요?”\n백승헌이 어이가 없다는 듯 검날을 살폈다.\n“귀기를 먹다가, 한계에 부딪힌 모양이군요.”\n그는 금 간 검날을 손끝으로 쓸어 봤다.\n“이 정도로 버틴 것도 대단합니다. 저건 우리가 쓴 시제품인데.”\n청년이 검을 가슴에 안았다.\n“이거··· 물어 내야 합니까?”\n“뭐?”\n“사장님한테요···.”\n“···그건 두 분이 얘기해 보시죠.”\n백승헌이 헛웃음을 터뜨렸다.\n“그 검, 일단 저희가 가져가서 살펴봐야겠습니다.”\n“···네. 그렇게 하세요.”\n“사장님께는 제가 말씀드릴게요.”\n“고맙습니다.”\n법당 안에서는 금이 간 금강수보살상이 희미하게 빛나고 있었다.\n***\n다음 날 아침, 관악산 자은사.\n아침 공기는 차가웠지만, 산 위로 해가 막 떠오르고 있었다.\n“사장님!”\n경내에 발을 들이기도 전에 설대만이 뛰어나왔다.\n“왔습니까? 그거!”\n“네. 왔습니다.”\n“빨리 보여 주십시오!”\n민머리에 초록 야상. 겨울 산에서도 같은 차림이었다.\n“손목 좀 보여 주시겠습니까?”\n설대만이 소매를 걷었다.\n내가 천을 풀자, 장산범의 털로 꼬아 만든 끈 위로 원석들이 줄지어 달려 있었다.\n그리고 그 한가운데.\n이마에 눈이 하나 더 달린, 치와와 같은 조각.\n“···이거, 뭐죠?”\n“삼목구 님입니다.”\n“치와와인데요.”\n“삼목구입니다.”\n설대만이 팔찌를 이리저리 돌려 봤다.\n“기운은··· 진짜 삼목구 기운이 나요.”\n“손목이 시린 것 같기도 하고요.”\n“그건 통관이 돌아가는 느낌입니다.”\n“그럼, 제대로 걸린 겁니까?”\n“네. 일단은요.”\n“그런데 생김새가.”\n“생김새는··· 솥불미또 님이 하셨습니다.”\n“아, 그 도깨비 장인이요.”\n“네.”\n“그분이 만든 현무도 자라 같다고 들었습니다.”\n“···잘 아시네요.”\n“이쪽사람들에 사진이 다 올라와 있던데요.”\n‘소문이 다 났구나.’\n“일단 끼고 계셔 보시죠.”\n설대만이 팔찌를 손목에 끼웠다.\n“어?”\n“어떻습니까?”\n“···뭔가, 목덜미가 시원해지는 것 같네요.”\n“통관이 걸린 모양입니다.”\n‘임규철 과장의 연구가 맞았네.’\n그때, 설대만의 야상 주머니에서 뭔가가 고개를 내밀었다.\n이마에 눈이 세 개 달린 작은 개.\n삼목구였다.\n삼목구가 설대만의 손목에 찬 팔찌를 내려다봤다.\n그러더니 제 모습을 닮은 조각에 코를 대고 킁킁거렸다.\n꼬리를 잠깐 흔들었다.\n“···본인인 거 압니다.”\n“어? 저 녀석, 꼬리를 흔드네요. 저런 표정은 처음 보는데.”\n“효과가 나오는 모양입니다.”\n설대만이 팔찌를 살짝 흔들어 보였다.\n“평생 이 녀석이랑 말이 안 통해서 답답했는데, 이제 좀 낫겠습니다.”\n“아직은 제가 봐 드려야 할 겁니다.”\n“예?”\n“통관은 흐름이지, 통역은 아니니까요.”\n설대만이 허허 웃었다.\n나는 가방에서 천으로 감싼 석장을 꺼냈다.\n“이건 주지 스님께 드릴 석장입니다.”\n“아, 스님께요?”\n“스님은 지금 어디 계십니까?”\n“법당에···.”\n그때, 스마트폰이 울렸다.\n지이잉-!\n[특현청 – 한도윤.]\n“아, 과장님. 마침 잘···.”\n“강준 씨! 어젯밤 금륜사가 습격당했습니다!”\n“···네?”\n“석진우가 직접 나섰습니다.”\n설대만의 얼굴이 굳었다.\n나는 고개를 돌려 법당 너머를 봤다.\n‘금륜사라면··· 금강수보살상이 있는 곳이잖아.’\n“피해는 어떻습니까?”\n“금강수보살상에 금이 갔습니다.”\n“······.”\n“현장 1팀이 교대 중이었습니다. 경계를 서던 퇴마사 분이 크게 다쳤고요.”\n“크게요?”\n“다행히 목숨은 붙어 있다고 합니다.”\n“석진우는요?”\n“불상에 금을 내고 그대로 물러났습니다. 사람을 더 해치지도 않았고요.”\n“···그 퇴마사 분이, 혼자 막았다고요?”\n“그렇지 않아도 그 얘기를 드리려고 했습니다.”\n한도윤의 목소리가 한 박자 낮아졌다.\n“현장 1팀 말로는, 그분이 시제품 사인검으로 석진우를 버텨 냈다고 합니다.”\n“···사인검요?”\n“어제 강준 씨가 판 검 아닙니까?”\n“네. 진열장에 있던 시제품 한 자루요.”\n“그게···. 귀기를 흡수해서, 귀신 떼를 혼자 먹어 치웠다는군요.”\n‘어, 그거··· 백오십만 원짜린데.’\n“강준 씨?”\n“아, 네. 듣고 있습니다.”\n“과장님. 혹시 석진우가 금륜사에서 뭐라고 하고 갔습니까?”\n“아무 말도 없었다고 합니다. 불상에 금을 낸 것 말고는, 요원들도 제대로 붙잡지 못했다고요.”\n“···그렇군요.”\n“석진우가 금강수보살상을 노린 걸 보면···. 다음은 어디겠습니까.”\n‘금강수보살상까지 치면, 남은 건···.’\n문수, 보현은 이미 빼앗겼다.\n지장, 미륵, 허공장, 제장개, 그리고 관세음.\n‘특현청이 전부 지킬 수는 없을 텐데.’\n‘자은사는 금륜사보다 사람도 적다. 특현청도, 청명회도···.’\n“과장님. 자은사 쪽은 지금 어떻게 되어 있습니까?”\n“청명회에서 경호 중이라고 알고 있습니다. 다만···. 인원이 많지는 않습니다.”\n“알겠습니다. 일단 스님께 알리고 다시 연락드리죠.”\n“사장님, 금강수보살상이요? 그건··· 팔대보살상 중에 하나 아닙니까?”\n“네. 자은사 관세음보살상이랑 같은 거죠.”\n“그럼··· 여기가 금강수 다음이란 말씀입니까?”\n설대만의 얼굴이 하얗게 질렸다.\n‘금륜사 다음은···.’\n내 시선은 법당 너머, 관음전 쪽으로 향했다.\n관음전 위로 금빛 아지랑이가 잔잔히 흐르고 있었다.\n“과장님.”\n“네?”\n“다음은··· 아마 여기겠네요.”"}]},{"id":"w-hunter","title":"S급 헌터인데 편의점 알바 중입니다","author":"한재이","genre":"현대판타지","status":"연재중","intro":"10년 만에 게이트에서 돌아온 S급 헌터 백시온. 하지만 세상은 이미 그를 잊었고, 통장 잔고는 3,200원이다. 게이트를 닫기 전에, 오늘 밤 야간 알바부터 닫아야 한다.","baseFavs":842,"baseViews":31640,"createdAt":"2026-12-26","chapters":[{"no":1,"title":"시급 12,000원짜리 S급","date":"2026-12-26","likes":42,"body":"“야간 알바 지원자분이죠? 백시온 씨?”\n\n편의점 점장은 내 이력서를 한참 들여다보다가, 고개를 갸웃했다.\n\n“나이가 스물아홉인데… 경력이 왜 이렇게 비어 있어요? 십 년 동안 뭐 하셨어요?”\n\n“게이트에 좀 다녀왔습니다.”\n\n“게이트요? 헌터요?”\n\n“네.”\n\n“등급은요?”\n\n“S급입니다.”\n\n점장은 잠깐 나를 보더니, 피식 웃으며 이력서를 집게에 끼웠다.\n\n“그래요, S급. 요즘은 S급도 알바를 뛰는군요. 시급은 12,000원이고, 새벽 두 시까지는 계산대에만 서 계세요.”\n\n“감사합니다.”\n\n십 년 전, 나는 S급 게이트에 빨려 들어갔다. 그리고 어제, 간신히 그 문을 밀고 나왔다.\n\n세상은 나를 잊었고, 내 통장에는 3,200원이 남아 있었다.\n\n“그런데 점장님, 하나만 여쭤볼게요.”\n\n“뭐요?”\n\n“혹시 저, 구인 공고에 얼굴이랑 이름 그대로 올라가 있나요?”\n\n“그럼요. 우리 가게 간판에 딱 붙여 놨어요.”\n\n그 순간이었다.\n\n따르릉—!\n\n새벽 한 시, 계산대 옆 게이트 경보기가 비명을 질렀다.\n\n점장의 얼굴이 하얗게 질렸다.\n\n“아, 진짜! 또야! 저기 사거리 공터에 C급 하나 열렸어요. 헌터협회에 전화해야 하는데…”\n\n나는 앞치마를 고쳐 매고, 외투를 집어 들었다.\n\n“점장님, 잠깐 다녀오겠습니다.”\n\n“네? 어디를요?”\n\n“게이트 좀 닫고 올게요.”"},{"no":2,"title":"손님, 봉투 필요하세요?","date":"2026-12-27","likes":51,"body":"사거리 공터에는 이미 C급 게이트가 벌어져 있었다.\n\n안쪽에서 어린 고블린들이 우르르 쏟아져 나오고 있었다.\n\n“어, 저 사람 편의점 알바생 아냐?”\n\n구경하던 헌터 하나가 나를 가리켰다.\n\n“미쳤나? S급 게이트에서 십 년을 버틴 몸이면, C급 고블린쯤은 숨만 쉬어도 쫓겨야 하는데.”\n\n나는 외투 주머니에서 편의점 영수증을 한 장 꺼냈다.\n\n“이제 막 복귀해서, 무기가 없어서요.”\n\n“뭐?”\n\n“이거면 되죠.”\n\n고블린 대장이 나를 보고 달려들었다. 나는 영수증을 손가락 사이에 끼워, 놈의 이마에 툭 붙였다.\n\n파앗—!\n\n영수증이 빛나면서 고블린 대장이 그 자리에서 연기로 풀렸다.\n\n나머지 고블린들이 동시에 멈췄다.\n\n“뭐, 뭐야? 방금 뭐 한 거야?”\n\n“봉투 필요하세요?”\n\n나는 웃으면서 남은 고블린들을 향해 영수증 묶음을 흔들었다.\n\n삼십 초 뒤, 게이트는 조용히 닫혔다.\n\n편의점으로 돌아오자 점장이 계산대 뒤에서 나를 기다리고 있었다.\n\n“백 씨! 방금 뉴스에 떴어요! C급 게이트가 혼자 닫혔다고!”\n\n“다행이네요.”\n\n“혹시… 진짜 S급이에요?”\n\n나는 계산대 위에 놓인 초코우유를 집어 들었다.\n\n“점장님, 이거 계산해 주세요. 직원 할인되나요?”\n\n그때, 가게 문이 열리며 낯선 사내가 들어왔다.\n\n사내는 나를 보자마자, 숨을 멈췄다.\n\n“백… 백시온? 십 년 전에 사라진 S급 백시온이 맞습니까?”\n\n“손님이신가요, 브로커신가요?”\n\n“헌터협회 부회장입니다. 지금 바로 저와 함께…”\n\n“알바 중이라서요. 새벽 두 시까지예요.”"}]},{"id":"w-tavern","title":"낡은 객잔에는 검신이 산다","author":"청월","genre":"무협","status":"연재중","intro":"강호에서 이름을 감춘 검신(劍神) 두호. 그가 은퇴 후 차린 낡은 객잔에는 오늘도 수상한 손님만 찾아든다. 제일 싼 술 한 잔에 얽힌 강호의 인연이, 다시 피어나기 시작한다.","baseFavs":615,"baseViews":22890,"createdAt":"2026-12-22","chapters":[{"no":1,"title":"제일 싼 술 한 잔","date":"2026-12-22","likes":33,"body":"낙양 성 밖, 간판도 제대로 걸지 않은 객잔 하나가 있었다.\n\n주인 두호는 오늘도 마른 행주로 탁자를 닦고 있었다.\n\n“주인장, 술 한 잔 주시오.”\n\n들어온 자는 온몸이 피투성이인 무인이었다. 등에는 굵은 칼자국이 선명했다.\n\n두호는 고개도 들지 않고 잔을 내밀었다.\n\n“값은?”\n\n“제일 싼 걸로 주시오.”\n\n“제일 싼 술은 한 냥이다. 그런데 신선은 그냥 드리지.”\n\n무인이 잔을 받아 들고 허탈하게 웃었다.\n\n“한 냥도 없소. 내게 남은 건 이 검 한 자루뿐…”\n\n“그럼 술값은 나중에 받지. 대신 물어보겠소. 누가 저렇게 만들었소?”\n\n“흑룡채 자객들이오. 명주에 있는 백가를 습격했다가 간신히 빠져나왔소.”\n\n두호가 행주를 놓았다.\n\n“백가라… 백가의 늙은이는 아직 살아 있나?”\n\n“당주께서는… 지난달에 돌아가셨소.”\n\n잠시 객잔 안이 조용해졌다.\n\n두호는 아무 말 없이 술항아리 하나를 더 꺼내 탁자에 내려놓았다.\n\n“이건 값이 두 냥이오.”\n\n“주인장, 나는 한 냥도…”\n\n“두 냥을 내야 저 흑룡채 자객들이 지금 당장은 죽지 않소. 그러니 술부터 드시오.”\n\n무인은 뭔가 이상함을 느끼면서도, 잔을 비웠다.\n\n그때, 객잔 문이 발길에 차여 부서졌다.\n\n“여기 있다! 흑룡채의 물건을 훔쳐 간 놈!”\n\n검은 옷을 입은 사내 다섯이 문을 들이밀었다."},{"no":2,"title":"객잔 주인은 무림맹주를 안다","date":"2026-12-24","likes":38,"body":"“비켜라, 객잔 주인. 우린 저 놈만 데려가면 그만이다.”\n\n두호는 천천히 고개를 들었다.\n\n“문값도 못 받았는데, 어떻게 비켜요.”\n\n“뭐?”\n\n“파손 변상은 세 냥이오.”\n\n“이 늙은이가 지금!”\n\n앞장선 사내가 칼을 뽑았다.\n\n두호는 손에 든 행주를 가볍게 흔들었다.\n\n탁.\n\n행주 끝이 사내의 칼날에 닿는 순간, 강철 칼이 깨진 유리처럼 부러져 나갔다.\n\n“칼… 칼이?”\n\n“흑룡채가 사람을 함부로 다루는 건 여전하군.”\n\n“대체 정체가 뭐냐!”\n\n“그런 건 묻지 않는 게 좋소. 나는 그저 객잔 주인일 뿐이니까.”\n\n사내들의 얼굴이 굳었다.\n\n그들은 서로 눈빛을 주고받더니, 조용히 문 밖으로 물러났다.\n\n무인이 멍하니 두호를 올려다봤다.\n\n“주인장… 당신은 대체?”\n\n“값 세 냥이오. 부순 문값까지 하면 여섯 냥.”\n\n“갚겠소! 반드시 갚겠소!”\n\n“그래요. 그런데 그 전에, 백가의 아이들은 어디에 있소?”\n\n무인의 눈이 커졌다.\n\n“아이들… 아이들은 흑룡채에 잡혀 있소.”\n\n두호가 허리춤을 만졌다. 오십 년 동안 한 번도 꺼내지 않았던 칼자루가, 오랜만에 손바닥에 따뜻하게 잡혔다.\n\n“술값 여섯 냥은 나중에 받기로 하지. 지금은 길을 좀 안내해 주시오.”"}]},{"id":"w-villainess","title":"악녀는 오늘도 작위를 팝니다","author":"라엘","genre":"로판","status":"연재중","intro":"황제의 눈밖에 나서 작위를 몰수당할 위기의 공녀 에스텔. 그런데 아무리 몰수당해도 그녀의 작위는 줄어들지 않는다. 작위가 넘쳐 나는 악녀의, 경쾌한 작위 장사가 시작된다.","baseFavs":953,"baseViews":27450,"createdAt":"2026-12-25","chapters":[{"no":1,"title":"몰수당할 작위는 없습니다","date":"2026-12-25","likes":47,"body":"“에스텔 드 발레르 공녀. 폐하의 명으로 귀하의 작위를 몰수하겠습니다.”\n\n황궁 회계감사관이 서류를 펼쳐 보이며, 아주 단호한 표정으로 말했다.\n\n에스텔은 차를 한 모금 마시고, 눈도 깜짝하지 않았다.\n\n“어느 작위를요?”\n\n“네?”\n\n“몰수할 작위가 여러 개인데, 어느 걸 몰수하시겠냐는 거예요.”\n\n감사관은 서류를 다시 확인했다.\n\n“공녀 작위 한 개… 그리고…”\n\n“그 외에 백작위, 후작위 보조, 잡다한 명예직이 서른두 개 더 있습니까?”\n\n“…서른두 개가 맞습니까?”\n\n“맞아요. 전부 몰수하시겠어요?”\n\n감사관의 이마에 땀방울이 맺혔다.\n\n“그, 그건 폐하께서…”\n\n“일단 몰수할 수 있는 건 한 개뿐일 텐데요. 어머니께 물려받은 건 제가 팔 수가 없거든요.”\n\n“팔… 파신다고요?”\n\n“작위는 사고파는 거예요, 감사관님. 모르셨어요?”\n\n감사관은 입을 벌린 채 아무 말도 하지 못했다.\n\n에스텔은 서류 뭉치에서 맨 밑장을 뽑아 그에게 밀어 줬다.\n\n“자, 여기 몰수 동의서요. 대신 조건이 있어요.”\n\n“조, 조건이요?”\n\n“제가 이번 달에 폐하께 바친 세금 계산서를 다시 검토해 주세요. 백작위 하나를 몰수당하는 대신, 세금 환급을 받아야겠어요.”\n\n감사관이 서류를 들고 뒤뚱거리며 나갔다.\n\n문이 닫기 무섭게, 옆방에서 대기하던 시녀 리나가 뛰어나왔다.\n\n“아가씨! 작위를 몰수당하시다니요!”\n\n“몰수당했지. 하나 줄었네.”\n\n“어떡하세요!”\n\n“그보다 리나, 오늘 경매장에 좋은 작위 매물 있대?”\n\n“네?”"},{"no":2,"title":"작위는 사고파는 겁니다","date":"2026-12-27","likes":55,"body":"제국 경매장은 늘 사람들로 붐볐다.\n\n특히 오늘은, 몰수된 작위들이 대거 경매에 나오는 날이었다.\n\n“다음 매물! 발레르 가문에서 몰수된 백작위 하나! 시작가 삼천 골드!”\n\n에스텔은 팬을 살랑이며 무대를 올려다봤다.\n\n“오천 골드.”\n\n“오, 오천 골드! 또 오르시겠습니까?”\n\n“칠천 골드.”\n\n뒤에서 낯익은 목소리가 들렸다.\n\n에스텔은 고개도 돌리지 않고 피식 웃었다.\n\n“황태자 전하께서 작위에는 관심 없으실 줄 알았는데요.”\n\n“어제 몰수한 작위를 오늘 다시 사들이는 사람이 있다고 해서 왔습니다. 발레르 공녀.”\n\n“취미 생활이에요.”\n\n“취미로 백작위를 사십니까?”\n\n“팔면 돈이 되니까요.”\n\n황태자 카이렌이 눈썹을 치켜올렸다.\n\n“팔려고 산다고요?”\n\n“전하, 이 백작위는 작위 자체보다 그 영지의 소금 광산이 값어치 있어요. 사흘만 지나면 봉쇄가 풀리고, 값은 세 배가 됩니다.”\n\n“세 배?”\n\n“관심 있으세요?”\n\n카이렌은 잠깐 말을 잃고 에스텔을 내려다봤다.\n\n“당신, 대체 무슨 생각으로 사는 겁니까?”\n\n“돈 벌려고요.”\n\n“…”\n\n“칠천 골드 한 번, 칠천 골드 두 번! 낙찰입니다!”\n\n에스텔은 우아하게 손뼉을 마주쳤다.\n\n“축하합니다, 전하. 오늘 좋은 물건을 싸게 사셨네요.”\n\n“내가 산 겁니까?”\n\n“방금 낙찰받으셨잖아요.”\n\n카이렌은 어이없다는 얼굴로 에스텔을 보다가, 결국 웃음을 터뜨렸다.\n\n“정말… 제국에서 제일가는 악녀답군요.”\n\n“칭찬 감사합니다. 그런데 전하.”\n\n“왜?”\n\n“다음 매물은 후작위인데, 혹시 관심 있으세요?”"}]}],"comments":[{"id":"seed-sajang-1-a","workId":"w-sajang","chapNo":1,"author":"밤새는독자","text":"1화부터 장례식장 화투판이라니, 이 작가님 감각 미쳤다 ㅋㅋ","ts":1797768840000},{"id":"seed-sajang-1-b","workId":"w-sajang","chapNo":1,"author":"을지로3가","text":"“신빨줄까지.” 마지막 문장 소름 돋았어요. 다음 화 바로 갑니다.","ts":1797810000000},{"id":"seed-sajang-116-a","workId":"w-sajang","chapNo":116,"author":"속리산등산객","text":"드디어 석진우 직접 등장… 사인검이 귀기를 먹는 거 너무 좋다","ts":1798380300000},{"id":"seed-sajang-116-b","workId":"w-sajang","chapNo":116,"author":"백오십만원","text":"“검값도 못 갚았는데” ㅋㅋㅋㅋ 사장님한테 뭐라고 할지 벌써 웃기네요","ts":1798416720000},{"id":"seed-sajang-116-c","workId":"w-sajang","chapNo":116,"author":"관악산자은사","text":"금륜사 다음이 자은사라니… 다음 화 기대됩니다!","ts":1798425000000},{"id":"seed-hunter-1-a","workId":"w-hunter","chapNo":1,"author":"야간알바생","text":"S급 헌터가 편의점 알바라니 이 조합 뭔데 ㅋㅋ","ts":1798291080000},{"id":"seed-tavern-1-a","workId":"w-tavern","chapNo":1,"author":"강호유랑객","text":"행주로 칼 부러뜨리는 거 너무 멋있다","ts":1797955320000},{"id":"seed-villainess-1-a","workId":"w-villainess","chapNo":1,"author":"로판덕","text":"작위가 서른두 개라니 ㅋㅋㅋ 발상 너무 좋아요","ts":1798199100000}]};
+  var COMMENTS = DATA.comments || [];
+  var BASE_WORKS = DATA.works || [];
+
+  var GENRES = [
+    { id: 'occult', name: '현대오컬트' },
+    { id: 'fantasy', name: '현대판타지' },
+    { id: 'muhyup', name: '무협' },
+    { id: 'rofan', name: '로판' }
+  ];
+  var BACKDROP = { occult: 'd3', fantasy: 'd2', muhyup: 'a2', rofan: 'a8' };
+  var DEFAULT_PREFS = { size: 'md', line: 'normal', font: 'gothic', bg: 'base' };
+
+  var view = document.getElementById('view');
+  var sheetRoot = document.getElementById('sheet-root');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  /* ---------- Storage helpers ---------- */
+  function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function sDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function loadPrefs() {
+    var p = { size: DEFAULT_PREFS.size, line: DEFAULT_PREFS.line, font: DEFAULT_PREFS.font, bg: DEFAULT_PREFS.bg };
+    var raw = sGet('viewer_prefs');
+    if (raw) {
+      try {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (['sm', 'md', 'lg', 'xl'].indexOf(o.size) !== -1) p.size = o.size;
+          if (['narrow', 'normal', 'wide'].indexOf(o.line) !== -1) p.line = o.line;
+          if (['gothic', 'serif'].indexOf(o.font) !== -1) p.font = o.font;
+          if (['base', 'paper', 'dark'].indexOf(o.bg) !== -1) p.bg = o.bg;
+        }
+      } catch (e) {}
+    }
+    return p;
+  }
+
+  function scanStorage() {
+    var m = { fav: {}, read: {}, last: {}, views: {}, like: {}, cmt: [], cmtDel: {}, works: {}, chaps: {} };
+    var len = 0;
+    try { len = localStorage.length; } catch (e) {}
+    for (var i = 0; i < len; i++) {
+      var k = null;
+      try { k = localStorage.key(i); } catch (e) {}
+      if (!k) continue;
+      var v = sGet(k);
+      if (k.indexOf('fav:') === 0) m.fav[k.slice(4)] = 1;
+      else if (k.indexOf('read:') === 0) m.read[k.slice(5)] = 1;
+      else if (k.indexOf('last:') === 0) m.last[k.slice(5)] = Number(v) || 0;
+      else if (k.indexOf('views:') === 0) m.views[k.slice(6)] = Number(v) || 0;
+      else if (k.indexOf('like:') === 0) m.like[k.slice(5)] = 1;
+      else if (k.indexOf('cmt:') === 0) {
+        try { var c = JSON.parse(v); if (c && c.id) { c.key = k; m.cmt.push(c); } } catch (e) {}
+      }
+      else if (k.indexOf('cmtdel:') === 0) m.cmtDel[k.slice(7)] = 1;
+      else if (k.indexOf('work:') === 0) {
+        try { var w = JSON.parse(v); if (w && w.id) m.works[k.slice(5)] = w; } catch (e) {}
+      }
+      else if (k.indexOf('chapter:') === 0) {
+        try {
+          var ch = JSON.parse(v);
+          if (ch && ch.title) m.chaps[k.slice(8)] = ch;
+        } catch (e) {}
+      }
+    }
+    return m;
+  }
+
+  var prefs = loadPrefs();
+  var mem = scanStorage();
+  var works = [];
+
+  function composeWorks() {
+    var list = BASE_WORKS.map(function (w) {
+      return {
+        id: w.id, title: w.title, author: w.author, genre: w.genre, intro: w.intro,
+        status: w.status || '연재중', baseFavs: w.baseFavs || 0, baseViews: w.baseViews || 0,
+        createdAt: w.createdAt || '',
+        chapters: (w.chapters || []).map(function (c) {
+          return { no: c.no, title: c.title, date: c.date || '', body: c.body || '', likes: c.likes || 0, seed: true };
+        })
+      };
+    });
+    Object.keys(mem.works).forEach(function (id) {
+      var sw = mem.works[id];
+      if (!sw || !sw.id) return;
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return;
+      list.push({
+        id: sw.id, title: sw.title, author: sw.author, genre: sw.genre, intro: sw.intro,
+        status: sw.status || '연재중', baseFavs: sw.baseFavs || 0, baseViews: sw.baseViews || 0,
+        createdAt: sw.createdAt || '', chapters: []
+      });
+    });
+    Object.keys(mem.chaps).forEach(function (key) {
+      var pos = key.lastIndexOf(':');
+      if (pos < 1) return;
+      var wid = key.slice(0, pos);
+      var no = Number(key.slice(pos + 1));
+      var ch = mem.chaps[key];
+      var w = null;
+      for (var i = 0; i < list.length; i++) if (list[i].id === wid) { w = list[i]; break; }
+      if (!w || !no || !ch || !ch.title) return;
+      for (var j = 0; j < w.chapters.length; j++) if (w.chapters[j].no === no) return;
+      w.chapters.push({ no: no, title: ch.title, date: ch.date || '', body: ch.body || '', likes: ch.likes || 0, seed: false });
+    });
+    list.forEach(function (w) { w.chapters.sort(function (a, b) { return a.no - b.no; }); });
+    return list;
+  }
+  works = composeWorks();
+
+  /* ---------- Small utilities ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function relTime(ts) {
+    var t = Number(ts) || 0;
+    if (!t) return '';
+    var diff = Date.now() - t;
+    if (diff < 60000) return '방금 전';
+    if (diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + '시간 전';
+    if (diff < 86400000 * 7) return Math.floor(diff / 86400000) + '일 전';
+    var d = new Date(t);
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function genreId(name) {
+    for (var i = 0; i < GENRES.length; i++) if (GENRES[i].name === name) return GENRES[i].id;
+    return 'occult';
+  }
+  function genreName(id) {
+    for (var i = 0; i < GENRES.length; i++) if (GENRES[i].id === id) return GENRES[i].name;
+    return '';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Derived values ---------- */
+  function findWork(id) {
+    for (var i = 0; i < works.length; i++) if (works[i].id === id) return works[i];
+    return null;
+  }
+  function findChapter(w, no) {
+    no = Number(no);
+    for (var i = 0; i < w.chapters.length; i++) if (w.chapters[i].no === no) return w.chapters[i];
+    return null;
+  }
+  function favCount(w) { return (w.baseFavs || 0) + (mem.fav[w.id] ? 1 : 0); }
+  function viewCount(w) { return (w.baseViews || 0) + (mem.views[w.id] || 0); }
+  function likeCount(w, c) { return (c.likes || 0) + (mem.like[w.id + ':' + c.no] ? 1 : 0); }
+  function isFav(id) { return !!mem.fav[id]; }
+  function isRead(wid, no) { return !!mem.read[wid + ':' + no]; }
+  function statusOf(w) { return w.chapters.length ? (w.status || '연재중') : '연재 준비중'; }
+  function latestDate(w) {
+    var d = w.createdAt || '';
+    for (var i = 0; i < w.chapters.length; i++) if (w.chapters[i].date && w.chapters[i].date > d) d = w.chapters[i].date;
+    return d;
+  }
+  function scoreOf(w) {
+    var s = viewCount(w) + favCount(w) * 15;
+    for (var i = 0; i < w.chapters.length; i++) s += likeCount(w, w.chapters[i]) * 20;
+    return s;
+  }
+  function favTotal() { return Object.keys(mem.fav).length; }
+
+  /* ---------- Router ---------- */
+  var ui = { tab: 'all', genre: '전체', query: '', booting: true, lastList: '#/all', confirmDel: null };
+
+  function parseHash() {
+    var h = location.hash || '#/all';
+    var clean = h.replace(/^#\/?/, '');
+    var parts = clean.split('/').filter(Boolean).map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    if (parts[0] === 'ranking') return { name: 'home', tab: 'ranking' };
+    if (parts[0] === 'library') return { name: 'home', tab: 'library' };
+    if (parts[0] === 'new') return { name: 'writeWork' };
+    if (parts[0] === 'write' && parts[1]) return { name: 'writeChapter', workId: parts[1] };
+    if (parts[0] === 'work' && parts[1] && parts[2] === 'write') return { name: 'writeChapter', workId: parts[1] };
+    if (parts[0] === 'work' && parts[1]) return { name: 'work', workId: parts[1] };
+    if (parts[0] === 'read' && parts[1] && parts[2]) return { name: 'read', workId: parts[1], no: Number(parts[2]) };
+    return { name: 'home', tab: 'all' };
+  }
+  function go(hash) {
+    if (location.hash === hash) render();
+    else location.hash = hash;
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    var route = parseHash();
+    closeSheet(true);
+    ui.confirmDel = null;
+    document.body.classList.toggle('is-viewer', route.name === 'read');
+    if (route.name === 'home') renderHome(route);
+    else if (route.name === 'work') renderWork(route);
+    else if (route.name === 'read') renderViewer(route);
+    else if (route.name === 'writeWork') renderWriteWork();
+    else if (route.name === 'writeChapter') renderWriteChapter(route);
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    if (ui.booting) ui.booting = false;
+  }
+
+  /* ---------- Shared HTML pieces ---------- */
+  function coverHtml(w, size) {
+    var gid = genreId(w.genre);
+    var initial = String(w.title || '?').trim().charAt(0) || '?';
+    return '<div class="cover cover--' + size + ' cover--' + gid + '" aria-hidden="true">' +
+      '<span class="cover-initial">' + esc(initial) + '</span>' +
+      '<span class="cover-title">' + esc(w.title) + '</span>' +
+    '</div>';
+  }
+  function statsHtml(w) {
+    return '<span class="stat"><svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>' + fmt(favCount(w)) + '</span>' +
+      '<span class="stat"><svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg>' + fmt(viewCount(w)) + '</span>' +
+      '<span class="stat">' + w.chapters.length + '화</span>';
+  }
+  function subbarHtml(backHref, title) {
+    return '<header class="subbar">' +
+      '<a class="iconbtn" href="' + esc(backHref) + '" aria-label="뒤로"><svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg></a>' +
+      '<div class="subbar-title">' + esc(title) + '</div>' +
+      '<span></span>' +
+    '</header>';
+  }
+  function notFoundHtml(msg, backHref, backLabel) {
+    return '<div class="page page--sub">' +
+      subbarHtml(backHref || '#/all', '소설판') +
+      '<div class="empty">' + esc(msg) + '<a class="btn btn--key" href="' + esc(backHref || '#/all') + '">' + esc(backLabel || '전체 작품 보기') + '</a></div>' +
+    '</div>';
+  }
+  function paragraphs(body) {
+    return String(body || '').replace(/\r\n/g, '\n').split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+  }
+
+  /* ---------- Home ---------- */
+  function renderHome(route) {
+    ui.tab = route.tab;
+    ui.lastList = '#/' + route.tab;
+    var favN = favTotal();
+    var tabs = [
+      { id: 'all', label: '전체 작품', href: '#/all' },
+      { id: 'ranking', label: '실시간 랭킹', href: '#/ranking' },
+      { id: 'library', label: '내 서재', href: '#/library', badge: favN, aria: '내 서재(선호작)' },
+      { id: 'write', label: '작품 쓰기', href: '#/new', plus: true }
+    ];
+    var tabsHtml = tabs.map(function (t) {
+      var sel = t.id === ui.tab ? ' aria-selected="true"' : ' aria-selected="false"';
+      return '<a class="tab" role="tab"' + sel + (t.aria ? ' aria-label="' + t.aria + '"' : '') + ' href="' + t.href + '">' +
+        (t.plus ? '<svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>' : '') +
+        t.label +
+        (t.badge ? '<span class="tab-badge">' + t.badge + '</span>' : '') +
+      '</a>';
+    }).join('');
+    var chipNames = ['전체'].concat(GENRES.map(function (g) { return g.name; }));
+    var chipsHtml = chipNames.map(function (name) {
+      var gid = name === '전체' ? '' : genreId(name);
+      return '<button type="button" class="chip" data-genre="' + esc(name) + '" aria-pressed="' + (ui.genre === name ? 'true' : 'false') + '">' +
+        (gid ? '<span class="gdot gdot--' + gid + '"></span>' : '') + esc(name) +
+      '</button>';
+    }).join('');
+    view.innerHTML =
+      '<div class="page">' +
+        '<header class="masthead">' +
+          '<div class="brand"><svg class="glyph brand-glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><h1>소설판</h1></div>' +
+          '<p class="brand-sub">웹소설 연재</p>' +
+        '</header>' +
+        '<nav class="tabbar" role="tablist" aria-label="소설판 메뉴">' + tabsHtml + '</nav>' +
+        '<div class="toolbar">' +
+          '<div class="search">' +
+            '<svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>' +
+            '<input id="search-input" type="search" inputmode="search" placeholder="작품명·작가명 검색" aria-label="작품 검색" autocomplete="off" value="' + esc(ui.query) + '">' +
+            '<button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기"' + (ui.query ? '' : ' hidden') + '><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+          '</div>' +
+          '<div class="chips" role="group" aria-label="장르 필터">' + chipsHtml + '</div>' +
+        '</div>' +
+        '<div id="list-area"></div>' +
+      '</div>';
+
+    var input = document.getElementById('search-input');
+    var clearBtn = document.getElementById('search-clear');
+    input.addEventListener('input', function () {
+      ui.query = input.value;
+      clearBtn.hidden = !input.value;
+      renderHomeList();
+    });
+    clearBtn.addEventListener('click', function () {
+      ui.query = '';
+      input.value = '';
+      clearBtn.hidden = true;
+      renderHomeList();
+      input.focus();
+    });
+    var chips = view.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        ui.genre = this.getAttribute('data-genre');
+        renderHomeList();
+      });
+    }
+    renderHomeList();
+  }
+
+  function workCardHtml(w, mode) {
+    var gid = genreId(w.genre);
+    var extra = '';
+    if (mode === 'library') {
+      var last = mem.last[w.id];
+      if (last && findChapter(w, last)) {
+        var readN = 0;
+        for (var i = 0; i < w.chapters.length; i++) if (isRead(w.id, w.chapters[i].no)) readN++;
+        extra = '<p class="lib-line"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>이어보기 ' + last + '화<span class="sep">·</span>읽은 화 ' + readN + '/' + w.chapters.length + '</p>';
+      } else {
+        extra = '<p class="lib-line is-quiet">아직 읽지 않았습니다</p>';
+      }
+    }
+    return '<a class="work-card" href="#/work/' + esc(w.id) + '">' +
+      coverHtml(w, 'sm') +
+      '<div class="wi">' +
+        '<p class="wi-top"><span class="gdot gdot--' + gid + '"></span>' + esc(w.genre) + '<span class="sep">·</span>' + esc(statusOf(w)) + '</p>' +
+        '<h3 class="wi-title">' + esc(w.title) + '</h3>' +
+        '<p class="wi-author">' + esc(w.author) + '</p>' +
+        '<p class="wi-intro">' + esc(w.intro) + '</p>' +
+        '<p class="wi-stats">' + statsHtml(w) + '</p>' +
+        extra +
+      '</div>' +
+    '</a>';
+  }
+
+  function rankRowHtml(w, rank) {
+    var gid = genreId(w.genre);
+    return '<a class="rank-row" href="#/work/' + esc(w.id) + '">' +
+      '<span class="rank-no">' + rank + '</span>' +
+      coverHtml(w, 'md') +
+      '<div class="wi">' +
+        '<p class="wi-top"><span class="gdot gdot--' + gid + '"></span>' + esc(w.genre) + '<span class="sep">·</span>' + esc(statusOf(w)) + '</p>' +
+        '<h3 class="wi-title">' + esc(w.title) + '</h3>' +
+        '<p class="wi-author">' + esc(w.author) + '</p>' +
+        '<p class="wi-stats">' + statsHtml(w) + '</p>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function renderHomeList() {
+    var area = document.getElementById('list-area');
+    if (!area) return;
+    var chips = view.querySelectorAll('.chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].setAttribute('aria-pressed', chips[c].getAttribute('data-genre') === ui.genre ? 'true' : 'false');
+    }
+    var q = ui.query.trim().toLowerCase();
+    var list = works.filter(function (w) {
+      if (ui.genre !== '전체' && w.genre !== ui.genre) return false;
+      if (!q) return true;
+      return (w.title + ' ' + w.author).toLowerCase().indexOf(q) !== -1;
+    });
+    var html = '';
+    if (ui.tab === 'library') {
+      list = list.filter(function (w) { return isFav(w.id); });
+      list.sort(function (a, b) {
+        return (latestDate(b) || '').localeCompare(latestDate(a) || '') || viewCount(b) - viewCount(a);
+      });
+      html += '<div class="result-line"><span>선호작 ' + list.length + '편</span><span>최신 연재순</span></div>';
+      if (list.length) {
+        html += '<div class="work-list">' + list.map(function (w) { return workCardHtml(w, 'library'); }).join('') + '</div>';
+      } else if (favTotal() === 0) {
+        html += '<div class="empty">아직 선호작한 작품이 없습니다. 마음에 드는 작품을 찾아 선호작을 눌러 보세요.<a class="btn btn--key" href="#/all">전체 작품 보기</a></div>';
+      } else {
+        html += '<div class="empty">조건에 맞는 선호작이 없습니다.<button type="button" class="btn" data-act="reset-filter">검색·필터 초기화</button></div>';
+      }
+    } else if (ui.tab === 'ranking') {
+      list.sort(function (a, b) { return scoreOf(b) - scoreOf(a) || viewCount(b) - viewCount(a); });
+      html += '<div class="result-line"><span>실시간 랭킹 ' + list.length + '편</span><span>조회·선호작·추천 합산</span></div>';
+      if (list.length) {
+        html += '<div class="rank-list">' + list.map(function (w, i) { return rankRowHtml(w, i + 1); }).join('') + '</div>';
+      } else {
+        html += '<div class="empty">조건에 맞는 작품이 없습니다.<button type="button" class="btn" data-act="reset-filter">검색·필터 초기화</button></div>';
+      }
+    } else {
+      list.sort(function (a, b) {
+        return (latestDate(b) || '').localeCompare(latestDate(a) || '') || viewCount(b) - viewCount(a);
+      });
+      html += '<div class="result-line"><span>작품 ' + list.length + '편</span><span>최신 연재순</span></div>';
+      if (list.length) {
+        html += '<div class="work-list">' + list.map(function (w) { return workCardHtml(w, 'all'); }).join('') + '</div>';
+      } else {
+        html += '<div class="empty">조건에 맞는 작품이 없습니다.<button type="button" class="btn" data-act="reset-filter">검색·필터 초기화</button></div>';
+      }
+    }
+    area.innerHTML = html;
+    var resetBtn = area.querySelector('[data-act="reset-filter"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        ui.query = '';
+        ui.genre = '전체';
+        var inp = document.getElementById('search-input');
+        var clr = document.getElementById('search-clear');
+        if (inp) inp.value = '';
+        if (clr) clr.hidden = true;
+        renderHomeList();
+      });
+    }
+  }
+
+  /* ---------- Work detail ---------- */
+  function chapRowHtml(w, c) {
+    var read = isRead(w.id, c.no);
+    var last = mem.last[w.id] === c.no;
+    var flag = '';
+    if (last) flag = '<span class="chap-flag"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>여기까지 읽음</span>';
+    else if (read) flag = '<span class="chap-flag"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>읽음</span>';
+    return '<a class="chap-row" href="#/read/' + esc(w.id) + '/' + c.no + '">' +
+      '<span class="chap-no">' + c.no + '화</span>' +
+      '<span class="chap-main">' +
+        '<span class="chap-title">' + esc(c.title) + '</span>' +
+        '<span class="chap-sub"><span>' + esc(c.date || '') + '</span></span>' +
+      '</span>' +
+      flag +
+      '<svg class="glyph chap-chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>' +
+    '</a>';
+  }
+
+  function renderWork(route) {
+    var w = findWork(route.workId);
+    if (!w) {
+      view.innerHTML = notFoundHtml('작품을 찾을 수 없습니다.', '#/all', '전체 작품 보기');
+      return;
+    }
+    var gid = genreId(w.genre);
+    var hasCh = w.chapters.length > 0;
+    var lastNo = mem.last[w.id] || 0;
+    var lastChap = lastNo ? findChapter(w, lastNo) : null;
+    var primary;
+    if (!hasCh) primary = { href: '#/write/' + w.id, label: '첫 회차 쓰기', icon: 'plus' };
+    else if (lastChap) primary = { href: '#/read/' + w.id + '/' + lastChap.no, label: '이어보기 · ' + lastChap.no + '화', icon: 'play' };
+    else primary = { href: '#/read/' + w.id + '/' + w.chapters[0].no, label: '첫화 보기', icon: 'play' };
+    var favOn = isFav(w.id);
+
+    var listHtml;
+    if (hasCh) {
+      listHtml = '<div class="chap-card">' + w.chapters.map(function (c) { return chapRowHtml(w, c); }).join('') + '</div>';
+    } else {
+      listHtml = '<div class="empty">아직 등록된 회차가 없습니다.<br>위의 ‘첫 회차 쓰기’로 연재를 시작해 보세요.</div>';
+    }
+
+    view.innerHTML =
+      '<div class="page page--sub">' +
+        subbarHtml(ui.lastList, '작품 정보') +
+        '<article class="hero" data-backdrop="' + (BACKDROP[gid] || 'd3') + '">' +
+          '<div class="hero-top">' +
+            coverHtml(w, 'lg') +
+            '<div class="hero-info">' +
+              '<p class="hero-meta"><span class="gdot gdot--' + gid + '"></span>' + esc(w.genre) + '<span class="sep">·</span>' + esc(statusOf(w)) + '</p>' +
+              '<h1>' + esc(w.title) + '</h1>' +
+              '<p class="hero-author">' + esc(w.author) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-stats">' +
+            '<div class="hs"><span class="hs-label">선호작</span><span class="hs-val" id="hs-fav">' + fmt(favCount(w)) + '</span></div>' +
+            '<div class="hs"><span class="hs-label">조회수</span><span class="hs-val">' + fmt(viewCount(w)) + '</span></div>' +
+            '<div class="hs"><span class="hs-label">총 화수</span><span class="hs-val">' + w.chapters.length + '<span class="unit">화</span></span></div>' +
+          '</div>' +
+          '<p class="hero-intro">' + esc(w.intro) + '</p>' +
+        '</article>' +
+        '<div class="actions">' +
+          '<a class="btn btn--key" href="' + primary.href + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + primary.icon + '"></use></svg>' + esc(primary.label) + '</a>' +
+          '<button type="button" class="btn btn-fav" id="fav-btn" aria-pressed="' + (favOn ? 'true' : 'false') + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>' + (favOn ? '선호작 중' : '선호작') + '</button>' +
+        '</div>' +
+        '<div class="sec-head">' +
+          '<h2 class="sec-title">회차 목록<span class="n">총 ' + w.chapters.length + '화</span></h2>' +
+          (hasCh ? '<a class="sec-btn" href="#/write/' + esc(w.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>새 회차 쓰기</a>' : '') +
+        '</div>' +
+        listHtml +
+      '</div>';
+
+    var favBtn = document.getElementById('fav-btn');
+    favBtn.addEventListener('click', function () {
+      var on = !mem.fav[w.id];
+      if (on) { mem.fav[w.id] = 1; sSet('fav:' + w.id, '1'); }
+      else { delete mem.fav[w.id]; sDel('fav:' + w.id); }
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>' + (on ? '선호작 중' : '선호작');
+      var hs = document.getElementById('hs-fav');
+      if (hs) hs.textContent = fmt(favCount(w));
+      toast(on ? '선호작에 담았습니다.' : '선호작에서 뺐습니다.');
+    });
+  }
+
+  /* ---------- Viewer ---------- */
+  function recordRead(wid, no) {
+    var rkey = wid + ':' + no;
+    if (!mem.read[rkey]) { mem.read[rkey] = 1; sSet('read:' + rkey, '1'); }
+    if (mem.last[wid] !== no) { mem.last[wid] = no; sSet('last:' + wid, String(no)); }
+    mem.views[wid] = (mem.views[wid] || 0) + 1;
+    sSet('views:' + wid, String(mem.views[wid]));
+  }
+
+  function getComments(wid, no) {
+    var out = [];
+    for (var i = 0; i < COMMENTS.length; i++) {
+      var sc = COMMENTS[i];
+      if (sc.workId === wid && sc.chapNo === no && !mem.cmtDel[sc.id]) out.push(sc);
+    }
+    for (var j = 0; j < mem.cmt.length; j++) {
+      var mc = mem.cmt[j];
+      if (mc.workId === wid && mc.chapNo === no && !mem.cmtDel[mc.id]) out.push(mc);
+    }
+    out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return out;
+  }
+
+  function commentListHtml(arr) {
+    if (!arr.length) return '<p class="cmt-empty">아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</p>';
+    return arr.map(function (c) {
+      var own = !!c.key;
+      if (ui.confirmDel === c.id) {
+        return '<div class="cmt"><div class="cmt-confirm">' +
+          '<p>이 댓글을 삭제할까요?</p>' +
+          '<button type="button" class="small-btn small-btn--danger" data-act="confirm" data-cmt="' + esc(c.id) + '">삭제</button>' +
+          '<button type="button" class="small-btn" data-act="cancel" data-cmt="' + esc(c.id) + '">취소</button>' +
+        '</div></div>';
+      }
+      return '<div class="cmt">' +
+        '<div class="cmt-top">' +
+          '<span class="cmt-author">' + esc(c.author || '독자') + '</span>' +
+          '<span class="cmt-time">' + esc(relTime(c.ts)) + '</span>' +
+          (own ? '<button type="button" class="cmt-del" data-act="del" data-cmt="' + esc(c.id) + '" aria-label="댓글 삭제"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>' : '') +
+        '</div>' +
+        '<p class="cmt-text">' + esc(c.text) + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderViewer(route) {
+    var w = findWork(route.workId);
+    var c = w ? findChapter(w, route.no) : null;
+    if (!w || !c) {
+      view.innerHTML = notFoundHtml('회차를 찾을 수 없습니다.', '#/all', '전체 작품 보기');
+      return;
+    }
+    var idx = w.chapters.findIndex(function (x) { return x.no === c.no; });
+    var prev = idx > 0 ? w.chapters[idx - 1] : null;
+    var next = idx < w.chapters.length - 1 ? w.chapters[idx + 1] : null;
+    var liked = !!mem.like[w.id + ':' + c.no];
+    var paras = paragraphs(c.body);
+    var textHtml = paras.map(function (p) {
+      if (p === '***' || p === '* * *') return '<p class="vsep" aria-hidden="true">* * *</p>';
+      return '<p>' + esc(p) + '</p>';
+    }).join('');
+
+    var prevHtml = prev
+      ? '<a href="#/read/' + esc(w.id) + '/' + prev.no + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>이전화</a>'
+      : '<span class="vnav-off" aria-disabled="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>이전화</span>';
+    var nextHtml = next
+      ? '<a href="#/read/' + esc(w.id) + '/' + next.no + '">다음화<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>'
+      : '<span class="vnav-off" aria-disabled="true">다음화<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>';
+
+    view.innerHTML =
+      '<section class="viewer" id="viewer" data-size="' + prefs.size + '" data-line="' + prefs.line + '" data-font="' + prefs.font + '" data-bg="' + prefs.bg + '">' +
+        '<div class="vprog" id="vprog"></div>' +
+        '<header class="vtop">' +
+          '<a class="iconbtn" href="#/work/' + esc(w.id) + '" aria-label="작품으로 돌아가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg></a>' +
+          '<div class="vtop-title">' + c.no + '화 · ' + esc(c.title) + '</div>' +
+          '<button type="button" class="aa-btn" id="aa-btn" aria-label="뷰어 설정" aria-haspopup="dialog">Aa</button>' +
+        '</header>' +
+        '<main class="vmain">' +
+          '<header class="vhead">' +
+            '<p class="vchap-no">' + c.no + '화</p>' +
+            '<h1 class="vchap-title">' + esc(c.title) + '</h1>' +
+            '<p class="vchap-meta"><span>' + esc(w.title) + '</span><span>·</span><span>' + esc(w.author) + '</span>' + (c.date ? '<span>·</span><span>' + esc(c.date) + '</span>' : '') + '</p>' +
+          '</header>' +
+          '<div class="vtext" id="vtext">' + (textHtml || '<p>본문이 없습니다.</p>') + '</div>' +
+          '<div class="vreact">' +
+            '<button type="button" class="likebtn" id="like-btn" aria-pressed="' + (liked ? 'true' : 'false') + '">' +
+              '<svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>좋아요 <span class="cnt" id="like-cnt">' + fmt(likeCount(w, c)) + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<section class="comments" aria-label="독자 댓글">' +
+            '<div class="cmt-head"><h2>독자 댓글</h2><span class="cmt-count" id="cmt-count"></span></div>' +
+            '<div class="cmt-form">' +
+              '<textarea class="cmt-input" id="cmt-input" rows="2" maxlength="500" placeholder="이 회차에 대한 감상을 남겨 보세요" aria-label="댓글 입력"></textarea>' +
+              '<button type="button" class="cmt-submit" id="cmt-submit">등록</button>' +
+            '</div>' +
+            '<p class="cmt-note">현재 1단계 공개 버전에서는 작성한 글·댓글·선호작이 이 기기(브라우저)에만 저장됩니다.</p>' +
+            '<p class="form-error cmt-error" id="cmt-error" hidden></p>' +
+            '<div class="cmt-list" id="cmt-list"></div>' +
+          '</section>' +
+        '</main>' +
+        '<nav class="vnav" aria-label="회차 이동">' +
+          prevHtml +
+          '<a href="#/work/' + esc(w.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>목록</a>' +
+          nextHtml +
+        '</nav>' +
+      '</section>';
+
+    function refreshComments() {
+      var arr = getComments(w.id, c.no);
+      var cnt = document.getElementById('cmt-count');
+      var listEl = document.getElementById('cmt-list');
+      if (cnt) cnt.textContent = arr.length + '개';
+      if (listEl) listEl.innerHTML = commentListHtml(arr);
+    }
+    refreshComments();
+
+    document.getElementById('aa-btn').addEventListener('click', openSheet);
+    document.getElementById('like-btn').addEventListener('click', function () {
+      var key = w.id + ':' + c.no;
+      var nowOn = !mem.like[key];
+      if (nowOn) { mem.like[key] = 1; sSet('like:' + key, '1'); }
+      else { delete mem.like[key]; sDel('like:' + key); }
+      this.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+      document.getElementById('like-cnt').textContent = fmt(likeCount(w, c));
+    });
+
+    var cmtInput = document.getElementById('cmt-input');
+    var cmtErr = document.getElementById('cmt-error');
+    document.getElementById('cmt-submit').addEventListener('click', function () {
+      var text = cmtInput.value.trim();
+      if (!text) {
+        cmtErr.textContent = '댓글 내용을 입력해 주세요.';
+        cmtErr.hidden = false;
+        cmtInput.focus();
+        return;
+      }
+      var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var key = 'cmt:' + w.id + ':' + c.no + ':' + id;
+      var obj = { id: id, workId: w.id, chapNo: c.no, author: '독자', text: text, ts: Date.now() };
+      sSet(key, JSON.stringify(obj));
+      obj.key = key;
+      mem.cmt.push(obj);
+      cmtInput.value = '';
+      cmtErr.hidden = true;
+      ui.confirmDel = null;
+      refreshComments();
+      toast('댓글을 등록했습니다.');
+    });
+
+    document.getElementById('cmt-list').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-cmt');
+      var act = btn.getAttribute('data-act');
+      if (act === 'del') { ui.confirmDel = id; refreshComments(); }
+      else if (act === 'cancel') { ui.confirmDel = null; refreshComments(); }
+      else if (act === 'confirm') {
+        var arr = getComments(w.id, c.no);
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].id === id) {
+            if (arr[i].key) {
+              sDel(arr[i].key);
+              mem.cmt = mem.cmt.filter(function (x) { return x.key !== arr[i].key; });
+            } else {
+              sSet('cmtdel:' + id, '1');
+              mem.cmtDel[id] = 1;
+            }
+            break;
+          }
+        }
+        ui.confirmDel = null;
+        refreshComments();
+        toast('댓글을 삭제했습니다.');
+      }
+    });
+
+    if (!ui.booting) recordRead(w.id, c.no);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var bar = document.getElementById('vprog');
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+    bar.style.width = (p * 100).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+
+  /* ---------- Aa sheet ---------- */
+  function openSheet() {
+    if (document.getElementById('sheet-wrap')) return;
+    var sizeOpts = [['sm', '작게'], ['md', '보통'], ['lg', '크게'], ['xl', '아주 크게']];
+    var lineOpts = [['narrow', '좁게'], ['normal', '보통'], ['wide', '넓게']];
+    var bgOpts = [['base', '기본'], ['paper', '미색 종이'], ['dark', '다크']];
+    function seg(attr, opts, label) {
+      return '<div class="set-group"><p class="set-label">' + label + '</p><div class="seg" role="group" aria-label="' + label + '">' +
+        opts.map(function (o) {
+          return '<button type="button" data-pref="' + attr + '" data-val="' + o[0] + '" aria-pressed="' + (prefs[attr] === o[0] ? 'true' : 'false') + '">' + o[1] + '</button>';
+        }).join('') +
+      '</div></div>';
+    }
+    var fontSeg =
+      '<div class="set-group"><p class="set-label">글꼴</p><div class="seg" role="group" aria-label="글꼴">' +
+        '<button type="button" data-pref="font" data-val="gothic" aria-pressed="' + (prefs.font === 'gothic' ? 'true' : 'false') + '"><span class="seg-main">고딕</span><span class="seg-sub">Pretendard</span></button>' +
+        '<button type="button" data-pref="font" data-val="serif" aria-pressed="' + (prefs.font === 'serif' ? 'true' : 'false') + '"><span class="seg-main seg-main--serif">명조</span><span class="seg-sub">Hahmlet</span></button>' +
+      '</div></div>';
+    var bgSeg =
+      '<div class="set-group"><p class="set-label">배경</p><div class="seg" role="group" aria-label="배경">' +
+        bgOpts.map(function (o) {
+          return '<button type="button" data-pref="bg" data-val="' + o[0] + '" aria-pressed="' + (prefs.bg === o[0] ? 'true' : 'false') + '"><span class="sw sw--' + o[0] + '"></span>' + o[1] + '</button>';
+        }).join('') +
+      '</div></div>';
+
+    sheetRoot.innerHTML =
+      '<div class="sheet-wrap" id="sheet-wrap">' +
+        '<div class="sheet" role="dialog" aria-modal="true" aria-label="뷰어 설정">' +
+          '<div class="sheet-head">' +
+            '<h2>뷰어 설정</h2>' +
+            '<button type="button" class="iconbtn" id="sheet-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+          '</div>' +
+          seg('size', sizeOpts, '글자 크기') +
+          seg('line', lineOpts, '줄 간격') +
+          fontSeg +
+          bgSeg +
+        '</div>' +
+      '</div>';
+
+    var wrap = document.getElementById('sheet-wrap');
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeSheet(); });
+    document.getElementById('sheet-close').addEventListener('click', function () { closeSheet(); });
+    wrap.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-pref]') : null;
+      if (!btn) return;
+      var k = btn.getAttribute('data-pref');
+      var v = btn.getAttribute('data-val');
+      if (prefs[k] === v) return;
+      prefs[k] = v;
+      sSet('viewer_prefs', JSON.stringify(prefs));
+      applyPrefs();
+      var sibs = wrap.querySelectorAll('[data-pref="' + k + '"]');
+      for (var i = 0; i < sibs.length; i++) sibs[i].setAttribute('aria-pressed', sibs[i].getAttribute('data-val') === v ? 'true' : 'false');
+    });
+    document.body.classList.add('sheet-open');
+    requestAnimationFrame(function () { wrap.classList.add('open'); });
+    var closeBtn = document.getElementById('sheet-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function applyPrefs() {
+    var v = document.getElementById('viewer');
+    if (!v) return;
+    v.setAttribute('data-size', prefs.size);
+    v.setAttribute('data-line', prefs.line);
+    v.setAttribute('data-font', prefs.font);
+    v.setAttribute('data-bg', prefs.bg);
+  }
+
+  function closeSheet(silent) {
+    var wrap = document.getElementById('sheet-wrap');
+    if (!wrap) return;
+    sheetRoot.innerHTML = '';
+    document.body.classList.remove('sheet-open');
+    if (!silent) {
+      var aa = document.getElementById('aa-btn');
+      if (aa) aa.focus();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('sheet-wrap')) closeSheet();
+  });
+
+  /* ---------- Writer studio ---------- */
+  function renderWriteWork() {
+    var genreOpts = GENRES.map(function (g) {
+      return '<option value="' + esc(g.name) + '">' + esc(g.name) + '</option>';
+    }).join('');
+    view.innerHTML =
+      '<div class="page page--sub">' +
+        subbarHtml(ui.lastList, '작가 스튜디오') +
+        '<div class="form-head">' +
+          '<h1>새 작품 등록</h1>' +
+          '<p>제목과 소개를 적으면 바로 작품 목록에 올라갑니다. 회차는 등록 후에 이어서 쓸 수 있어요.</p>' +
+        '</div>' +
+        '<p class="notice">현재 1단계 공개 버전에서는 작성한 글·댓글·선호작이 이 기기(브라우저)에만 저장됩니다.</p>' +
+        '<form class="form-card" id="work-form" novalidate>' +
+          '<div class="field">' +
+            '<label class="field-label" for="wf-title">작품 제목</label>' +
+            '<input class="input" id="wf-title" name="title" type="text" maxlength="60" placeholder="예: 퇴사 후 무당들이 집착하는 사장님이 되었다" autocomplete="off">' +
+          '</div>' +
+          '<div class="row-2">' +
+            '<div class="field">' +
+              '<label class="field-label" for="wf-author">작가명</label>' +
+              '<input class="input" id="wf-author" name="author" type="text" maxlength="20" value="쥰" autocomplete="off">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label class="field-label" for="wf-genre">장르</label>' +
+              '<div class="select-wrap">' +
+                '<select class="select" id="wf-genre" name="genre">' + genreOpts + '</select>' +
+                '<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label class="field-label" for="wf-intro">작품 소개</label>' +
+            '<textarea class="textarea" id="wf-intro" name="intro" rows="5" maxlength="400" placeholder="어떤 이야기인지 두세 문장으로 소개해 보세요."></textarea>' +
+          '</div>' +
+          '<p class="form-error" id="wf-error" hidden></p>' +
+          '<div class="form-actions">' +
+            '<a class="btn" href="' + esc(ui.lastList) + '">취소</a>' +
+            '<button type="submit" class="btn btn--key"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>작품 등록</button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    var form = document.getElementById('work-form');
+    var err = document.getElementById('wf-error');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var title = document.getElementById('wf-title').value.trim();
+      var author = document.getElementById('wf-author').value.trim();
+      var genre = document.getElementById('wf-genre').value;
+      var intro = document.getElementById('wf-intro').value.trim();
+      function fail(msg) { err.textContent = msg; err.hidden = false; }
+      if (!title) { fail('작품 제목을 입력해 주세요.'); document.getElementById('wf-title').focus(); return; }
+      if (!author) { fail('작가명을 입력해 주세요.'); document.getElementById('wf-author').focus(); return; }
+      if (!genre) { fail('장르를 선택해 주세요.'); document.getElementById('wf-genre').focus(); return; }
+      if (!intro) { fail('작품 소개를 입력해 주세요.'); document.getElementById('wf-intro').focus(); return; }
+      var id = 'w-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var obj = { id: id, title: title, author: author, genre: genre, intro: intro, createdAt: todayStr() };
+      sSet('work:' + id, JSON.stringify(obj));
+      mem.works[id] = obj;
+      works = composeWorks();
+      toast('새 작품을 등록했습니다.');
+      go('#/work/' + id);
+    });
+  }
+
+  function renderWriteChapter(route) {
+    var w = findWork(route.workId);
+    if (!w) {
+      view.innerHTML = notFoundHtml('작품을 찾을 수 없습니다.', '#/all', '전체 작품 보기');
+      return;
+    }
+    var nextNo = 1;
+    for (var i = 0; i < w.chapters.length; i++) if (w.chapters[i].no >= nextNo) nextNo = w.chapters[i].no + 1;
+    var backHref = '#/work/' + w.id;
+
+    view.innerHTML =
+      '<div class="page page--sub">' +
+        subbarHtml(backHref, '새 회차 쓰기') +
+        '<div class="form-head">' +
+          '<h1>' + esc(w.title) + '</h1>' +
+          '<p>' + esc(w.author) + '<span class="sep">·</span>' + esc(w.genre) + '<span class="sep">·</span>' + (w.chapters.length ? w.chapters.length + '화 연재 중' : '첫 회차를 기다리는 중') + '</p>' +
+        '</div>' +
+        '<p class="notice">현재 1단계 공개 버전에서는 작성한 글·댓글·선호작이 이 기기(브라우저)에만 저장됩니다.</p>' +
+        '<form class="form-card" id="chap-form" novalidate>' +
+          '<div class="row-2">' +
+            '<div class="field">' +
+              '<label class="field-label" for="cf-no">화수</label>' +
+              '<input class="input" id="cf-no" name="no" type="number" inputmode="numeric" min="1" max="9999" step="1" value="' + nextNo + '">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label class="field-label" for="cf-title">회차 제목</label>' +
+              '<input class="input" id="cf-title" name="title" type="text" maxlength="60" placeholder="예: 금륜사의 밤" autocomplete="off">' +
+            '</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label class="field-label" for="cf-body">본문 <span class="opt">줄바꿈으로 문단을 나눌 수 있어요</span></label>' +
+            '<textarea class="textarea textarea--body" id="cf-body" name="body" rows="14" placeholder="본문을 입력하세요."></textarea>' +
+          '</div>' +
+          '<div class="counter" aria-live="polite">' +
+            '<span id="cf-count-all">공백 포함 0자</span>' +
+            '<span id="cf-count-no">공백 제외 0자</span>' +
+          '</div>' +
+          '<p class="form-error" id="cf-error" hidden></p>' +
+          '<div class="form-actions">' +
+            '<a class="btn" href="' + esc(backHref) + '">취소</a>' +
+            '<button type="submit" class="btn btn--key"><svg class="glyph" aria-hidden="true"><use href="#glyph-upload"></use></svg>발행</button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    var bodyEl = document.getElementById('cf-body');
+    var countAll = document.getElementById('cf-count-all');
+    var countNo = document.getElementById('cf-count-no');
+    function updateCount() {
+      var b = bodyEl.value;
+      countAll.textContent = '공백 포함 ' + fmt(b.length) + '자';
+      countNo.textContent = '공백 제외 ' + fmt(b.replace(/\s/g, '').length) + '자';
+    }
+    bodyEl.addEventListener('input', updateCount);
+    updateCount();
+
+    var form = document.getElementById('chap-form');
+    var err = document.getElementById('cf-error');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      function fail(msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); }
+      var noRaw = document.getElementById('cf-no').value.trim();
+      var no = Number(noRaw);
+      var title = document.getElementById('cf-title').value.trim();
+      var body = bodyEl.value;
+      if (!noRaw || !isFinite(no) || Math.floor(no) !== no || no < 1 || no > 9999) { fail('화수는 1에서 9999 사이의 숫자로 입력해 주세요.', document.getElementById('cf-no')); return; }
+      if (!title) { fail('회차 제목을 입력해 주세요.', document.getElementById('cf-title')); return; }
+      if (!body.trim()) { fail('본문을 입력해 주세요.', bodyEl); return; }
+      if (findChapter(w, no)) { fail(no + '화가 이미 있습니다. 다른 화수를 입력해 주세요.', document.getElementById('cf-no')); return; }
+      var obj = { no: no, title: title, date: todayStr(), body: body.replace(/\r\n/g, '\n') };
+      var key = w.id + ':' + no;
+      sSet('chapter:' + key, JSON.stringify(obj));
+      mem.chaps[key] = obj;
+      works = composeWorks();
+      toast(no + '화를 발행했습니다.');
+      go('#/read/' + w.id + '/' + no);
+    });
+  }
+
+  /* ---------- Boot ---------- */
+  window.addEventListener('hashchange', function () { render(); });
+  render();
+})();
+</script>
+</body>
+</html>
