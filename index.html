@@ -1437,7 +1437,7 @@ body.is-viewer .bottom-nav { display: none; }
   }
   function tabsHtml(active) {
     var tabs = [
-      { id: 'home', label: '홈', aria: '홈 (전체)', href: '#/' },
+      { id: 'home', label: '홈(전체)', aria: '홈 (전체)', href: '#/' },
       { id: 'pending', label: '피드백 대기', aria: '피드백 대기', href: '#/pending' }
     ].concat(GENRES.map(function (g) {
       return { id: g.id, label: g.name, aria: g.name, href: '#/genre/' + g.id };
