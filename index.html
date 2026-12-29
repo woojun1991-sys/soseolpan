@@ -952,6 +952,12 @@ body.is-viewer .bottom-nav { display: none; }
 .guide-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .guide-cta .btn { height: 42px; padding: 0 14px; font-size: 13px; border-radius: 11px; }
 
+/* 서브 탭: 좁은 화면에서도 왼쪽 탭부터 스크롤 가능하게 */
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .tabs-in { width: max-content; max-width: 100%; margin: 0 auto; overflow: visible; justify-content: flex-start; }
+@media (min-width: 1024px) { .tabs .tabs-in { max-width: var(--maxw); } }
+
 </style>
 </head>
 <body>
@@ -1361,8 +1367,20 @@ body.is-viewer .bottom-nav { display: none; }
     else if (route.name === 'writeChapter') renderWriteChapter(route);
 
     updateBottomNav(route);
+    centerActiveTab();
     if (!opts.keepScroll) window.scrollTo(0, 0);
     if (ui.booting) ui.booting = false;
+  }
+
+  function centerActiveTab() {
+    var box = document.querySelector('.tabs');
+    if (!box) return;
+    var act = box.querySelector('.tab[aria-current="page"]');
+    if (!act) return;
+    var br = box.getBoundingClientRect();
+    var ar = act.getBoundingClientRect();
+    var target = box.scrollLeft + (ar.left - br.left) - (br.width - ar.width) / 2;
+    box.scrollLeft = Math.max(0, target);
   }
 
   function updateBottomNav(route) {
