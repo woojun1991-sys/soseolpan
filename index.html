@@ -178,7 +178,7 @@ body.is-viewer .bottom-nav { display: none; }
 
 /* ---------- Hero carousel ---------- */
 .hero { position: relative; padding: 14px 0 4px; }
-.hero-vp { overflow: hidden; padding: 6px 0 10px; }
+.hero-vp { overflow: hidden; padding: 6px 0 10px; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
 .hero-track { display: flex; gap: 14px; align-items: stretch; will-change: transform; transition: transform .5s cubic-bezier(.22,.7,.25,1); }
 .hero-slide {
   position: relative; flex: 0 0 82%; height: clamp(214px, 52vw, 330px);
@@ -219,14 +219,25 @@ body.is-viewer .bottom-nav { display: none; }
   font-size: 12px; font-weight: 800; letter-spacing: .02em; display: inline-flex; align-items: center;
 }
 .hero-arrow {
-  display: none; position: absolute; top: 50%; z-index: 6; width: 40px; height: 40px; margin-top: -14px;
-  border-radius: 50%; border: 1px solid var(--line); background: rgb(255 255 255 / .94); color: var(--ink);
-  box-shadow: 0 4px 14px rgb(20 20 40 / .16); align-items: center; justify-content: center; padding: 0;
+  display: inline-flex; position: absolute; top: 50%; z-index: 6; width: 30px; height: 30px; margin-top: -12px;
+  border-radius: 50%; border: 1px solid rgb(255 255 255 / .46); background: rgb(22 18 40 / .46); color: #fff;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 3px 10px rgb(20 20 40 / .22); align-items: center; justify-content: center; padding: 0;
+  cursor: pointer; touch-action: manipulation; transition: background .15s;
 }
-.hero-arrow .glyph { width: 20px; height: 20px; }
-.hero-arrow.prev { left: 10px; }
-.hero-arrow.next { right: 10px; }
-@media (min-width: 768px) { .hero-arrow { display: inline-flex; } }
+.hero-arrow:active { background: rgb(22 18 40 / .68); }
+.hero-arrow .glyph { width: 16px; height: 16px; }
+.hero-arrow.prev { left: 8px; }
+.hero-arrow.next { right: 8px; }
+@media (min-width: 768px) {
+  .hero-arrow {
+    width: 40px; height: 40px; margin-top: -14px; border-color: var(--line); background: rgb(255 255 255 / .94); color: var(--ink);
+    backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 4px 14px rgb(20 20 40 / .16);
+  }
+  .hero-arrow .glyph { width: 20px; height: 20px; }
+  .hero-arrow.prev { left: 10px; }
+  .hero-arrow.next { right: 10px; }
+}
 
 /* ---------- Quick icon bar ---------- */
 .quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 12px var(--pad) 4px; }
@@ -1541,6 +1552,10 @@ body.is-viewer .bottom-nav { display: none; }
     }).join('');
     var pos = 1 + ((ui.heroIndex || 0) % n);
     var busy = false;
+    var baseX = 0;
+    var SWIPE_PX = 30;
+    var justSwiped = 0;
+    var drag = null;
 
     function metrics() {
       var child = track.children[0];
@@ -1552,8 +1567,9 @@ body.is-viewer .bottom-nav { display: none; }
     }
     function setPos(p, animate) {
       var m = metrics();
+      baseX = (m.vp - m.w) / 2 - p * (m.w + m.gap);
       track.style.transition = animate ? '' : 'none';
-      track.style.transform = 'translate3d(' + ((m.vp - m.w) / 2 - p * (m.w + m.gap)) + 'px,0,0)';
+      track.style.transform = 'translate3d(' + baseX + 'px,0,0)';
       if (!animate) { void track.offsetWidth; track.style.transition = ''; }
       for (var i = 0; i < track.children.length; i++) {
         track.children[i].classList.toggle('is-active', i === p);
@@ -1568,7 +1584,7 @@ body.is-viewer .bottom-nav { display: none; }
     }
     track.addEventListener('transitionend', function (e) { if (e.target === track) afterMove(); });
     function goHero(delta) {
-      if (busy || n < 2) return;
+      if (busy || drag || n < 2) return;
       busy = true;
       pos += delta;
       setPos(pos, true);
@@ -1579,8 +1595,100 @@ body.is-viewer .bottom-nav { display: none; }
       if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
       if (n < 2) return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      heroTimer = setInterval(function () { if (!document.hidden) goHero(1); }, 6000);
+      heroTimer = setInterval(function () { if (!document.hidden) goHero(1); }, 4000);
     }
+
+    /* Touch / drag swipe on the hero viewport */
+    function dragStart(x, y, id) {
+      if (busy) return;
+      drag = { x: x, y: y, id: id, axis: '', dx: 0 };
+    }
+    function dragMove(x, y, ev) {
+      if (!drag) return;
+      var dx = x - drag.x, dy = y - drag.y;
+      if (!drag.axis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (drag.axis !== 'x') return;
+      if (ev && ev.cancelable) ev.preventDefault();
+      drag.dx = dx;
+      track.style.transition = 'none';
+      track.style.transform = 'translate3d(' + (baseX + dx * 0.6) + 'px,0,0)';
+    }
+    function dragEnd() {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (d.axis !== 'x') return;
+      if (Math.abs(d.dx) >= SWIPE_PX && n > 1) {
+        justSwiped = Date.now();
+        goHero(d.dx < 0 ? 1 : -1);
+        restart();
+      } else if (d.dx !== 0) {
+        setPos(pos, true);
+      } else {
+        setPos(pos, false);
+      }
+    }
+    function dragCancel() {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (d.axis === 'x') setPos(pos, true);
+    }
+
+    var heroVp = track.parentElement;
+    if (heroVp) {
+      var touchId = null;
+      heroVp.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { touchId = null; drag = null; return; }
+        touchId = e.touches[0].identifier;
+        dragStart(e.touches[0].clientX, e.touches[0].clientY, touchId);
+      }, { passive: true });
+      heroVp.addEventListener('touchmove', function (e) {
+        if (!drag) return;
+        var t = null;
+        for (var i = 0; i < e.touches.length; i++) {
+          if (e.touches[i].identifier === touchId) { t = e.touches[i]; break; }
+        }
+        if (!t) return;
+        dragMove(t.clientX, t.clientY, e);
+      }, { passive: false });
+      heroVp.addEventListener('touchend', function (e) {
+        if (!drag) return;
+        for (var i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === touchId) { dragEnd(); break; }
+        }
+      }, { passive: true });
+      heroVp.addEventListener('touchcancel', function () { touchId = null; dragCancel(); }, { passive: true });
+
+      heroVp.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragStart(e.clientX, e.clientY, 'pointer');
+      });
+      heroVp.addEventListener('pointermove', function (e) {
+        if (!drag || drag.id !== 'pointer') return;
+        dragMove(e.clientX, e.clientY, e);
+      });
+      heroVp.addEventListener('pointerup', function () {
+        if (drag && drag.id === 'pointer') dragEnd();
+      });
+      heroVp.addEventListener('pointercancel', function () {
+        if (drag && drag.id === 'pointer') dragCancel();
+      });
+      heroVp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      /* Block the slide link click right after a swipe, keep normal taps working */
+      heroVp.addEventListener('click', function (e) {
+        if (justSwiped && Date.now() - justSwiped < 400) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
     heroResize = function () { setPos(pos, false); };
     window.addEventListener('resize', heroResize);
     heroApi = {
