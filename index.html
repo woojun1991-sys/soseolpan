@@ -1021,6 +1021,43 @@ body.is-viewer .bottom-nav { display: none; }
   .app { padding-bottom: 24px; }
 }
 
+/* ---------- 일러스트 표지 · 히어로 사진 ---------- */
+.cover--img { background: #1A1622; }
+.cover--img .cover-img {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 26%; display: block;
+}
+.cover--img::after {
+  background: linear-gradient(180deg, rgb(8 6 16 / .10) 0%, rgb(8 6 16 / 0) 26%, rgb(8 6 16 / .34) 56%, rgb(8 6 16 / .84) 100%);
+}
+.cover--img .cv-kicker { text-shadow: 0 1px 4px rgb(0 0 0 / .7); }
+.cover--img .cv-title { text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 2px 10px rgb(0 0 0 / .5); }
+.cover--img .cv-author { opacity: .94; text-shadow: 0 1px 4px rgb(0 0 0 / .55); }
+
+/* 작은 표지: 우측 상단 장식이 제목과 겹치지 않도록 투명도·위치 조정 */
+.cover--mini .cv-art { opacity: .5; transform: translate(7%, -5%) scale(1.1); }
+.cover--tall .cv-art, .cover--square .cv-art { opacity: .66; transform: translate(5%, -4%) scale(1.08); }
+.cover--mini .cv-title { text-shadow: 0 1px 5px rgb(0 0 0 / .45); }
+
+.hero-slide.has-photo .hero-art { opacity: .3; }
+.hero-photo {
+  position: absolute; top: 0; right: 0; width: 70%; height: 100%; z-index: 0;
+  object-fit: cover; object-position: 50% 20%; display: block; pointer-events: none; opacity: .96;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / .6) 26%, #000 52%);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / .6) 26%, #000 52%);
+}
+.hero-slide.has-photo::after {
+  background:
+    linear-gradient(180deg, rgb(8 6 18 / 0) 22%, rgb(8 6 18 / .74) 100%),
+    linear-gradient(90deg, rgb(8 6 18 / .30) 0%, rgb(8 6 18 / 0) 54%);
+}
+@media (min-width: 768px) {
+  .hero-photo { width: 58%; object-position: 50% 18%; }
+}
+
+/* 작품 상세: 줄거리·읽기 버튼 아래로 내려온 피드백 포인트 */
+.detail-wrap .whero-concern { margin-top: 14px; }
+
 </style>
 </head>
 <body>
@@ -1062,7 +1099,7 @@ body.is-viewer .bottom-nav { display: none; }
   <div class="bn-in">
     <button type="button" class="bn-btn" data-nav="back" aria-label="이전 화면"><svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg><span>이전</span></button>
     <button type="button" class="bn-btn" data-nav="home" aria-label="홈으로"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈</span></button>
-    <button type="button" class="bn-btn" data-nav="refresh" aria-label="새로고침"><svg class="glyph" aria-hidden="true"><use href="#glyph-refresh"></use></svg><span>새로고침</span></button>
+    <button type="button" class="bn-btn" data-nav="best" aria-label="베스트"><svg class="glyph" aria-hidden="true"><use href="#glyph-trophy"></use></svg><span>베스트</span></button>
     <button type="button" class="bn-btn" data-nav="library" aria-label="보관함"><svg class="glyph" aria-hidden="true"><use href="#glyph-library"></use></svg><span>보관함</span></button>
     <button type="button" class="bn-btn" data-nav="write" aria-label="작품 등록"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg><span>작품 등록</span></button>
   </div>
@@ -1104,6 +1141,19 @@ body.is-viewer .bottom-nav { display: none; }
     rose: '<circle cx="76" cy="30" r="16" fill="none" stroke="rgba(255,220,232,.55)" stroke-width="1.2"/><path d="M76 22 a8 8 0 1 1-7 12 M76 26 a4 4 0 1 1-3 6" fill="none" stroke="rgba(255,220,232,.55)" stroke-width="1.1"/><circle cx="26" cy="24" r="1.3" fill="#fff" opacity=".75"/><circle cx="40" cy="46" r="1" fill="#fff" opacity=".5"/>',
     mint: '<rect x="60" y="26" width="32" height="34" rx="4" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/><path d="M69 26 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><path d="M76 36 v14 M69 43 h14" stroke="rgba(255,255,255,.7)" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="22" r="1.3" fill="#fff" opacity=".75"/><circle cx="38" cy="44" r="1" fill="#fff" opacity=".5"/><circle cx="88" cy="66" r="1.2" fill="#fff" opacity=".55"/>',
     ember: '<path d="M76 16 q-12 14-7 25 q4 7 13 7 q9 0 13-7 q5-11-7-25 q-2 7-6 9 q-2-0-3-4 q-1-3-3-5z" fill="rgba(255,196,120,.55)"/><path d="M76 38 q-4 5-2 9 q2 3 6 3 q4 0 6-3 q2-4-2-9 q-1 3-4 3 q-2 0-4-3z" fill="rgba(255,236,190,.75)"/><circle cx="24" cy="22" r="1.3" fill="#fff" opacity=".75"/><circle cx="40" cy="44" r="1" fill="#fff" opacity=".5"/><circle cx="86" cy="64" r="1.2" fill="#fff" opacity=".6"/>'
+  };
+
+  var COVER_IMG = {
+    'w-sajang': 'covers/w-sajang.jpg',
+    'w-returner': 'covers/w-returner.jpg',
+    'w-villainess': 'covers/w-villainess.jpg',
+    'w-possess': 'covers/w-possess.jpg',
+    'w-lobby': 'covers/w-lobby.jpg',
+    'w-saint': 'covers/w-saint.jpg',
+    'w-contract': 'covers/w-contract.jpg',
+    'w-villainparty': 'covers/w-villainparty.jpg',
+    'w-seonbae': 'covers/w-seonbae.jpg',
+    'w-subway': 'covers/w-subway.jpg'
   };
 
   var HERO_ART = {
@@ -1454,6 +1504,7 @@ body.is-viewer .bottom-nav { display: none; }
   function updateBottomNav(route) {
     var key = '';
     if (route.name === 'home') key = 'home';
+    else if (route.name === 'best') key = 'best';
     else if (route.name === 'library') key = 'library';
     else if (route.name === 'writeWork' || route.name === 'writeChapter') key = 'write';
     var btns = document.querySelectorAll('.bottom-nav .bn-btn');
@@ -1465,12 +1516,18 @@ body.is-viewer .bottom-nav { display: none; }
   }
 
   /* ---------- Shared HTML ---------- */
+  function coverImgOf(w) {
+    return (w && w.id && COVER_IMG[w.id]) ? COVER_IMG[w.id] : '';
+  }
   function coverHtml(w, variant) {
     var key = COVER_ART[w.cover] ? w.cover : 'lavender';
     var art = COVER_ART[key];
-    var cls = 'cover cover--' + key + (variant ? ' cover--' + variant : '');
+    var img = coverImgOf(w);
+    var cls = 'cover cover--' + key + (variant ? ' cover--' + variant : '') + (img ? ' cover--img' : '');
     return '<span class="' + cls + '" aria-hidden="true">' +
-      '<svg class="cv-art" viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice">' + art + '</svg>' +
+      (img
+        ? '<img class="cover-img" src="./' + img + '" alt="" loading="lazy" decoding="async">'
+        : '<svg class="cv-art" viewBox="0 0 100 133" preserveAspectRatio="xMidYMid slice">' + art + '</svg>') +
       '<span class="cv-kicker">' + esc(w.genre) + '</span>' +
       '<span class="cv-title">' + esc(w.title) + '</span>' +
       '<span class="cv-author">' + esc(w.author) + '</span>' +
@@ -1550,15 +1607,13 @@ body.is-viewer .bottom-nav { display: none; }
       '<nav class="side-nav">' + items.map(function (it) {
         return '<a class="slink' + (active === it[0] ? ' is-on' : '') + '" href="' + it[3] + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + it[1] + '"></use></svg>' + it[2] + '</a>';
       }).join('') + '</nav>' +
-      '<p class="side-note">리드피아 · 웹소설 연재 플랫폼 프로토타입입니다. 선호작·감상평·작품 등록 내용은 이 기기에만 저장됩니다.</p>' +
     '</div></aside>';
   }
   function footerHtml() {
     return '<footer class="foot">' +
-      '<p class="foot-brand">리드피아 <span>· 웹소설 연재 플랫폼 (프로토타입)</span></p>' +
-      '<p class="foot-note">프로토타입 버전에서는 선호작·감상평·작품 등록 내용이 이 기기(브라우저)의 로컬 저장소(localStorage)에만 보관됩니다.</p>' +
+      '<p class="foot-brand">리드피아 <span>· 웹소설 연재 플랫폼</span></p>' +
       '<nav class="foot-links" aria-label="바로가기"><a href="#/">홈</a><a href="#/best">베스트</a><a href="#/latest">최신작품</a><a href="#/completed">완결작품</a><a href="#/lounge">신인 라운지</a><a href="#/library">보관함</a><a href="#/new">작품 등록</a></nav>' +
-      '<p class="foot-copy">© 2026 리드피아 · 웹소설 연재 플랫폼 프로토타입</p>' +
+      '<p class="foot-copy">© 2026 리드피아</p>' +
     '</footer>';
   }
   function shellHtml(tabActive, sideActive, inner) {
@@ -1579,10 +1634,17 @@ body.is-viewer .bottom-nav { display: none; }
   }
 
   /* ---------- Home: hero + quick ---------- */
+  function heroPhotoOf(href) {
+    var m = /^#\/work\/([^\/?#]+)/.exec(String(href || ''));
+    var id = m ? m[1] : '';
+    return (id && COVER_IMG[id]) ? COVER_IMG[id] : '';
+  }
   function heroSlideHtml(h, num, total, i) {
     var art = HERO_ART[h.theme] || HERO_ART.lavender;
-    return '<div class="hero-slide hero--' + h.theme + (i === 1 ? ' is-active' : '') + '">' +
+    var photo = heroPhotoOf(h.href);
+    return '<div class="hero-slide hero--' + h.theme + (photo ? ' has-photo' : '') + (i === 1 ? ' is-active' : '') + '">' +
       '<svg class="hero-art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + art + '</svg>' +
+      (photo ? '<img class="hero-photo" src="./' + photo + '" alt="" decoding="async">' : '') +
       '<div class="hero-content">' +
         '<div class="hero-chips">' + h.chips.map(function (c, ci) {
           return '<span class="hchip' + (ci === 0 ? ' hchip--accent' : '') + '">' + esc(c) + '</span>';
@@ -2273,7 +2335,6 @@ body.is-viewer .bottom-nav { display: none; }
             '<div class="hs"><span class="hs-label">총 화수</span><span class="hs-val">' + totalChapters(w) + '<span class="unit">화</span></span></div>' +
             '<div class="hs"><span class="hs-label">받은 리뷰</span><span class="hs-val">' + fbCountWork(w.id) + '<span class="unit">개</span></span></div>' +
           '</div>' +
-          (w.concern ? '<div class="whero-concern"><b><svg class="glyph" aria-hidden="true"><use href="#glyph-comment"></use></svg>독자 피드백을 받고 싶은 포인트</b><p>' + esc(w.concern) + '</p></div>' : '') +
           '<p class="whero-intro">' + esc(w.intro) + '</p>' +
         '</div>' +
       '</article>' +
@@ -2282,6 +2343,7 @@ body.is-viewer .bottom-nav { display: none; }
           '<a class="btn btn--primary" href="' + primary.href + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + primary.icon + '"></use></svg>' + esc(primary.label) + '</a>' +
           '<button type="button" class="btn btn-fav" id="fav-btn" aria-pressed="' + (favOn ? 'true' : 'false') + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>' + (favOn ? '선호작 중' : '선호작') + '</button>' +
         '</div>' +
+        (w.concern ? '<div class="whero-concern"><b><svg class="glyph" aria-hidden="true"><use href="#glyph-comment"></use></svg>독자 피드백을 받고 싶은 포인트</b><p>' + esc(w.concern) + '</p></div>' : '') +
         '<div class="detail-head">' +
           '<h2>회차 목록<span class="n">수록 ' + w.chapters.length + '화</span></h2>' +
           (hasCh ? '<a class="sec-btn" href="#/write/' + esc(w.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>새 회차 이어쓰기</a>' : '') +
@@ -2989,7 +3051,7 @@ body.is-viewer .bottom-nav { display: none; }
       if (hashSteps > 0) { pendingBack = true; history.back(); }
       else go(ui.backTo || '#/');
     } else if (act === 'home') go('#/');
-    else if (act === 'refresh') location.reload();
+    else if (act === 'best') go('#/best');
     else if (act === 'library') go('#/library');
     else if (act === 'write') go('#/new');
   });
